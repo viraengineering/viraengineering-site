@@ -9,7 +9,7 @@
 //
 // While `draft` is true, search engines are asked not to index the site and draft notes show.
 
-export const draft = true;
+export const draft = false;
 
 export const company = {
   name: "Vira Engineering",
