@@ -28,7 +28,7 @@ export const servicesPage = {
   cover: {
     label: "Services",
     lines: ["Engineering services,", "from concept to completion"],
-    lede: "Our engineers take a control system from the concept of the project to its completion: requirements and their traceability, a full quality system, design, factory and site acceptance testing, and the testing of every device.",
+    lede: "Our engineers take control and monitoring systems for power systems, water facilities, road tunnels and motorways from concept to handover: setting up processes, requirements, design, configuration management, testing and commissioning. We deliver each project through a mix of custom, project-specific code, such as PLC code, and ready-made software configured to the project's needs: the same software tools we offer to deliver a project, control its assets and run it once it is live.",
     // The photograph with a screen on the laptop. The plain one is `field-cabinet`.
     image: "field-cabinet-aplant",
     alt: "Engineer at an open equipment cabinet in a road tunnel, with Aplant's tunnel overview on the laptop",
@@ -56,9 +56,9 @@ export const servicesPage = {
 // `text`, with no picture; on the home page, `title` and `short` in a cell.
 export const services = [
   {
-    title: "Requirements and quality",
+    title: "Processes and requirements",
     short: "Every requirement traced to its proof.",
-    text: "We capture the requirements at the concept of the project and trace each one through design and testing to the evidence that closes it, inside a full quality system.",
+    text: "We set up the processes and the quality system the project runs on, capture the requirements at the concept, and trace each one through design and testing to the evidence that closes it.",
   },
   {
     title: "Engineering and system design",
@@ -66,24 +66,24 @@ export const services = [
     text: "We work through every IO list with the device suppliers and decide how each device is operated, alarmed and linked to the rest, then design the control system around it.",
   },
   {
-    title: "Factory and site acceptance",
-    short: "FAT before it ships, SAT once it is installed.",
-    text: "Factory acceptance tests (FAT) prove the system before it ships. Site acceptance tests (SAT) prove it again once it is installed, against the requirements it was built to.",
+    title: "Software and PLC code",
+    short: "Custom code where it is needed, ready-made software where it fits.",
+    text: "We deliver each project through a mix of custom, project-specific code, such as PLC code, and ready-made software configured to the project's needs.",
   },
   {
-    title: "Device testing and commissioning",
-    short: "On site until every device is proven.",
-    text: "We test every device, signal and response plan on site, in the tunnel, at the roadside and in the plant room, until the system is proven and handed over.",
+    title: "Configuration management",
+    short: "Every version and setting under control.",
+    text: "We keep every device, its software version and its configuration under control through the project, so that what is on site is what was designed and tested, and every change is recorded.",
   },
   {
-    title: "Operator training",
-    short: "Built around your own procedures.",
-    text: "Short, practical training built around your own procedures, on the system your operators will run.",
+    title: "Testing and commissioning",
+    short: "FAT before it ships, every device proven on site.",
+    text: "Factory acceptance tests (FAT) prove the system before it ships. On site we test every device, signal and response plan through site acceptance (SAT), in the tunnel, at the roadside and in the plant room, until the system is proven and handed over.",
   },
   {
-    title: "Maintenance and support",
-    short: "A named engineer, for years.",
-    text: "Long-term agreements with a named engineer who knows your site, with software updates and security patches.",
+    title: "Training and support",
+    short: "Your operators trained, a named engineer for years.",
+    text: "Short, practical training built around your own procedures, on the system your operators will run. After handover, long-term agreements with a named engineer who knows your site, with software updates and security patches.",
   },
 ];
 
