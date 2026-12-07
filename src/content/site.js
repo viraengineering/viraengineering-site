@@ -45,8 +45,8 @@ export const home = {
   closing: "Tell us about your project.",
   cover: {
     label: "Vira Engineering",
-    lines: ["Engineering, delivered", "to completion."],
-    lede: "Our engineers take control and monitoring systems for power systems, water facilities, road tunnels and motorways from concept to handover: setting up processes, requirements, design, configuration management, testing and commissioning. And we offer the software tools to deliver a project, control its assets and run it once it is live.",
+    lines: ["Engineering, delivered", "to completion"],
+    lede: "Control and monitoring systems for power systems, water facilities, road tunnels and motorways, from concept to handover.\n\nSoftware tools to deliver a project, control its assets and run it once it is live.",
     // The film plays behind the headline; the picture is its first frame, so the film starts from
     // what is already there.
     image: "film-lane-closure-level",

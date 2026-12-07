@@ -127,7 +127,7 @@ export function PageHero({ label, lines, lede, image, alt = "", focus = "50% 50%
           </div>
           <p
             className={cx(
-              "enter col-span-12 max-w-[34rem] text-body-l text-white/85 lg:col-span-4 lg:col-start-9 lg:row-start-1",
+              "enter col-span-12 max-w-[34rem] whitespace-pre-line text-body-l text-white/85 lg:col-span-4 lg:col-start-9 lg:row-start-1",
               actions.length > 0 && "lg:row-span-2",
               index.length > 0 && "lg:mb-[calc(var(--tile)-1rem)]"
             )}

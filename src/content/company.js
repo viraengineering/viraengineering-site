@@ -12,8 +12,6 @@ export const companyPage = {
     { to: "/services", label: "Our services" },
     { to: "/products", label: "Our products" },
   ],
-  // The principles (`principles` below) on a navy band.
-  approach: { title: ["How we work"] },
 };
 
 /**
@@ -28,14 +26,14 @@ export const servicesPage = {
   cover: {
     label: "Services",
     lines: ["Engineering services,", "from concept to completion"],
-    lede: "Our engineers take control and monitoring systems for power systems, water facilities, road tunnels and motorways from concept to handover: setting up processes, requirements, design, configuration management, testing and commissioning. We deliver each project through a mix of custom, project-specific code, such as PLC code, and ready-made software configured to the project's needs: the same software tools we offer to deliver a project, control its assets and run it once it is live.",
+    lede: "Our engineers take control and monitoring systems for road tunnels, motorways, water and power from concept to handover: processes and requirements, design, configuration management, testing and commissioning. We deliver each project through a mix of custom, project-specific code, such as PLC code, and ready-made software configured to the project's needs: the same software tools we offer to deliver a project, control its assets and run it once it is live.",
     // The photograph with a screen on the laptop. The plain one is `field-cabinet`.
     image: "field-cabinet-aplant",
     alt: "Engineer at an open equipment cabinet in a road tunnel, with Aplant's tunnel overview on the laptop",
     focus: "55% 40%",
     focusSmall: "62% 40%",
     actions: [
-      { to: "/contact", label: "Talk to us" },
+      { to: "/contact", label: "Talk to an engineer" },
       { to: "/projects", label: "See our projects" },
     ],
   },
@@ -47,8 +45,8 @@ export const servicesPage = {
   },
   // The band of the home page that leads here.
   band: {
-    title: ["Our services"],
-    text: "Our engineers can also do the work with you. We take a control and monitoring system from the first concept to handover: we write the requirements, design the system, test it in the factory and on site, train your operators and stay to support it.",
+    title: ["Engineers who do", "the work with you"],
+    text: "We take a control and monitoring system from the first concept to handover: we write the requirements, design the system, test it in the factory and on site, train your operators and stay to support it.",
   },
 };
 
@@ -62,7 +60,7 @@ export const services = [
   },
   {
     title: "Engineering and system design",
-    short: "Every device decided before it is installed.",
+    short: "How each device is operated and alarmed, decided before it is installed.",
     text: "We work through every IO list with the device suppliers and decide how each device is operated, alarmed and linked to the rest, then design the control system around it.",
   },
   {
@@ -83,7 +81,7 @@ export const services = [
   {
     title: "Training and support",
     short: "Your operators trained, a named engineer for years.",
-    text: "Short, practical training built around your own procedures, on the system your operators will run. After handover, long-term agreements with a named engineer who knows your site, with software updates and security patches.",
+    text: "Your operators get short, practical training built around your own procedures, on the system they will run. After handover, a long-term agreement gives you a named engineer who knows your site, with software updates and security patches.",
   },
 ];
 
@@ -99,6 +97,7 @@ export const certified = {
     { name: "AVEVA", file: "aveva", w: 153.9, h: 35.2, size: 1.9 },
     { name: "Rockwell Automation", file: "rockwell", w: 500, h: 132.65, size: 3.1 },
     { name: "Cisco", file: "cisco", w: 216, h: 113.85, size: 3.4 },
+    { name: "Linux", file: "linux", w: 216, h: 256, size: 3.4 },
   ],
 };
 
@@ -168,20 +167,12 @@ export const projects = [
   },
 ];
 
-// On the Company page, on a navy band.
-export const principles = [
-  { title: "Australia and New Zealand", body: "Projects for state road authorities and tier 1 contractors." },
-  { title: "On site", body: "We commission what we design, in the tunnel and at the roadside." },
-  { title: "Long term", body: "Support agreements with a named engineer, measured in years." },
-  { title: "Independent", body: "No hardware to sell, so we recommend what fits your asset." },
-];
-
 export const contactPage = {
   title: "Contact",
   description: "Request a demo of a Vira Engineering product, or ask us a question about your project.",
   label: "Contact",
   lines: ["Request a demo"],
-  lede: "Tell us about your project and what you would like to see.",
+  lede: "Tell us about your project and what you would like to see. An engineer will reply within two working days.",
   form: {
     title: "Your request",
     fields: {

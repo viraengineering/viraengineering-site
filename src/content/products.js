@@ -11,11 +11,11 @@ export const products = [
     slug: "drect",
     name: "DRECT",
     to: "/products/drect",
-    tagline: "Targeted issue management for engineering projects.",
-    taglineLines: ["Targeted issue management", "for engineering projects."],
-    lede: "Requirements, defects, changes and tests on one traceable line, built for road and rail programmes.",
+    tagline: "Requirements, defects, changes and tests on one traceable line.",
+    taglineLines: ["Requirements, defects,", "changes and tests", "on one traceable line."],
+    lede: "DRECT traces every requirement to the test that proves it and follows every defect to closure. Built for road and rail programmes.",
     stage: "Deliver",
-    line: "DRECT tracks requirements, defects, changes and tests through delivery.",
+    line: "Tracks requirements, defects, changes and tests through delivery.",
     shot: {
       screen: "DRECT: a system requirement",
       image: "drect-requirement",
@@ -23,7 +23,7 @@ export const products = [
     },
     closing: "Talk to us about DRECT.",
     description:
-      "DRECT is targeted issue management for engineering projects: requirements, defects, changes and tests on one traceable line from specification to proof.",
+      "DRECT keeps requirements, defects, changes and tests for engineering projects on one traceable line from specification to proof.",
   },
   {
     slug: "trackcmdb",
@@ -33,7 +33,7 @@ export const products = [
     taglineLines: ["Configuration and", "version control", "for engineering projects."],
     lede: "TrackCMDB was born from the need to track the assets of a project. It grew into one controlled register for any configuration a project depends on, including the IO list and the cable schedule. Every change is recorded and can be rolled back, and every version can be compared.",
     stage: "Control",
-    line: "TrackCMDB keeps a project's configuration under version control, from its assets to its IO list and cable schedule.",
+    line: "Keeps a project's configuration under version control, from its assets to its IO list and cable schedule.",
     shot: {
       screen: "TrackCMDB: the asset register",
       image: "trackcmdb-register",
@@ -51,7 +51,7 @@ export const products = [
     taglineLines: ["The operations platform", "for the infrastructure", "people rely on every day."],
     lede: "Aplant collects, alarms, controls and explains across tunnels, motorways, water and power.",
     stage: "Operate",
-    line: "Aplant runs the plant once it is live, for the people who operate and maintain it.",
+    line: "Runs the plant once it is live, for the people who operate and maintain it.",
     shot: {
       screen: "Aplant: Ops UI",
       image: "aplant-ops",
@@ -67,8 +67,7 @@ export const productBySlug = Object.fromEntries(products.map((p) => [p.slug, p])
 export const entries = {
   title: "Deliver, control, operate",
   home: {
-    title: ["Our products"],
-    text: "Software you can use on your own project, with or without our engineers. There is one product for each stage: DRECT while the project is delivered, TrackCMDB to keep its configuration under control, and Aplant to operate what was built.",
+    title: ["Software for each", "stage of a project"],
   },
 };
 
@@ -117,8 +116,8 @@ export const drect = {
       body: "Every requirement is linked to the one it supports, so the programme can show at any point what is covered and what is not.",
     },
     {
-      title: "Compliance you can trust",
-      body: "Compliance and verification roll up from the requirements beneath as a reviewed step, never silently.",
+      title: "Compliance that is reviewed",
+      body: "Compliance and verification roll up from the requirements beneath, and each roll-up is a reviewed step, never a silent one.",
     },
     {
       title: "Defects, changes and comments",
