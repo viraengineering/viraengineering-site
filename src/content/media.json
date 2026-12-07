@@ -983,32 +983,32 @@
   "color": "#2a3035"
  },
  "aplant-schematics": {
-  "w": 2880,
-  "h": 1800,
+  "w": 1920,
+  "h": 1200,
   "sizes": [
    {
     "w": 1920,
     "src": "/media/aplant-schematics-1920.webp",
-    "bytes": 77802
+    "bytes": 113066
    },
    {
     "w": 1280,
     "src": "/media/aplant-schematics-1280.webp",
-    "bytes": 48332
+    "bytes": 47904
    },
    {
     "w": 800,
     "src": "/media/aplant-schematics-800.webp",
-    "bytes": 24766
+    "bytes": 21352
    },
    {
     "w": 480,
     "src": "/media/aplant-schematics-480.webp",
-    "bytes": 10260
+    "bytes": 8490
    }
   ],
-  "lqip": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAwCdASoYAA8APu1krU2ppaSiMAgBMB2JZwABJP7TulYT/F69qAAA/vv2Tb6/lX7naEyGcWTeYs4YjtekWBujH2gAAA==",
-  "color": "#252b30"
+  "lqip": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAABwAwCdASoYAA8APu1iqk2ppaQiMAgBMB2JZwDDNCHfuCJDGAAA/u53X56e5UTMLKkhVtnldxQwsWBAAAA=",
+  "color": "#21272c"
  },
  "aplant-gis": {
   "w": 2880,

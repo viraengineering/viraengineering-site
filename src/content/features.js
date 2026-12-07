@@ -18,9 +18,9 @@ export const features = [
       { title: "No code", body: "A screen is a page of placed components, each tied to a device. Operators open any device to read it and command it." },
     ],
     shot: {
-      screen: "Ops UI: tunnel schematic",
+      screen: "Admin: schematic builder",
       image: "aplant-schematics",
-      alt: "Aplant's emergency schematic of a road tunnel with the southbound jet fans running, and the faceplate of one fan open in manual control, running forward.",
+      alt: "Aplant's schematic builder with the emergency schematic of a twin-bore road tunnel open: the drawing tools on the left, the layers on the right, and one jet fan selected with its position and its indicators beside it.",
     },
     film: null,
   },
