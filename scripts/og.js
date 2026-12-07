@@ -57,11 +57,11 @@ const html = `<!doctype html>
   html, body { width: 1200px; height: 630px; }
   body { position: relative; overflow: hidden; background: #041423; color: #fff; font-family: "Host Grotesk", sans-serif; -webkit-font-smoothing: antialiased; }
   /* The photograph of the home cover, framed on the two engineers as the cover frames it (focus in site.js). */
-  .photo { position: absolute; inset: 150px 0 0; width: 100%; height: 480px; object-fit: cover; object-position: 75% 25%; }
+  .photo { position: absolute; inset: 112px 0 0; width: 100%; height: 518px; object-fit: cover; object-position: 75% 25%; }
   /* The same navy shades the site lays over its covers, heavier on the side of the text. */
-  .shade { position: absolute; inset: 150px 0 0; background: linear-gradient(90deg, rgba(4, 20, 35, 0.9) 0%, rgba(4, 20, 35, 0.72) 46%, rgba(4, 20, 35, 0.3) 100%), linear-gradient(180deg, rgba(4, 20, 35, 0.35) 0%, rgba(4, 20, 35, 0) 34%, rgba(4, 20, 35, 0.55) 100%); }
-  .top { position: absolute; inset: 0 0 auto; height: 150px; background: #fff; }
-  .logo { position: absolute; left: 72px; top: 36px; height: 78px; width: auto; }
+  .shade { position: absolute; inset: 112px 0 0; background: linear-gradient(90deg, rgba(4, 20, 35, 0.9) 0%, rgba(4, 20, 35, 0.72) 46%, rgba(4, 20, 35, 0.3) 100%), linear-gradient(180deg, rgba(4, 20, 35, 0.35) 0%, rgba(4, 20, 35, 0) 34%, rgba(4, 20, 35, 0.55) 100%); }
+  .top { position: absolute; inset: 0 0 auto; height: 112px; background: #fff; }
+  .logo { position: absolute; left: 72px; top: 26px; height: 60px; width: auto; }
   /* As wide as the tagline, so the bar and its rule end where the words do, short of the two engineers. */
   .foot { position: absolute; left: 72px; bottom: 66px; width: fit-content; }
   .bar { display: flex; justify-content: space-between; gap: 48px; align-items: baseline; border-top: 1px solid rgba(255, 255, 255, 0.55); padding-top: 16px; font-size: 22px; font-weight: 500; line-height: 1.2; }
