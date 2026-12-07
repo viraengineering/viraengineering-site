@@ -140,7 +140,7 @@ export const features = [
   {
     slug: "docs",
     name: "Documentation and API",
-    phrase: "Integration is a task",
+    phrase: "Connect without a vendor SDK",
     lede: "A manual for the people who run the plant and an API reference for the people who connect to it.",
     rows: [
       { title: "A manual by role", body: "Operators, administrators and trainers each get the chapters for their own work." },
