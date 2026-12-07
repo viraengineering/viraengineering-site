@@ -1,743 +1,1382 @@
-/* Brand colour and font tokens */
-:root {
-  --navy: #0b2842;
-  --amber: #dc922a;
-  --charcoal: #181818;
-  --navy-tint: #dce3ea;
-  --navy-pale: #f2f4f7;
-  --slate-700: #3b4250;
-  --slate-500: #6b7280;
-  --slate-300: #c9ced6;
-  --white: #ffffff;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-  --font-head: 'Montserrat', Arial, sans-serif;
-  --font-body: 'Inter', Arial, sans-serif;
-
-  --margin: 24px;
-  --gutter: clamp(16px, 4vw, 56px);
-  --rule: 1px solid var(--slate-300);
-  --line: 1px solid var(--navy);
-
-  color-scheme: light;
+/* Self-hosted type. One family for everything a visitor reads. */
+@font-face {
+  font-family: "Host Grotesk";
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url("/fonts/host-grotesk-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Metric-matched fallback so text does not jump when Host Grotesk arrives. */
+@font-face {
+  font-family: "Host Grotesk Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Liberation Sans");
+  size-adjust: 106.36%;
+  ascent-override: 95.43%;
+  descent-override: 29.62%;
+  line-gap-override: 0%;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 209 71% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 209 71% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 209 71% 15%;
+    --primary: 209 71% 15%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 213 33% 95%;
+    --secondary-foreground: 209 71% 15%;
+    --muted: 213 33% 95%;
+    --muted-foreground: 215 20% 38%;
+    --accent: 213 33% 95%;
+    --accent-foreground: 209 71% 15%;
+    --destructive: 356 66% 53%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 210 21% 87%;
+    --input: 210 21% 87%;
+    --ring: 209 71% 15%;
+    --chart-1: 35 72% 51%;
+    --chart-2: 209 71% 15%;
+    --chart-3: 215 20% 38%;
+    --chart-4: 148 68% 37%;
+    --chart-5: 356 66% 53%;
+    /* Square everywhere. */
+    --radius: 0rem;
+    --font-heading: "Host Grotesk", "Host Grotesk Fallback", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Host Grotesk", "Host Grotesk Fallback", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Host Grotesk", "Host Grotesk Fallback", ui-sans-serif, system-ui, sans-serif;
+    /* No monospace on the site: Host Grotesk is uniwidth, so figures already line up. */
+    --font-mono: "Host Grotesk", "Host Grotesk Fallback", ui-sans-serif, system-ui, sans-serif;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    --navy: #0b2842;
+    /* The amber of the Vira mark. */
+    --signal: #dc922a;
+    --focus-ring: #0b2842;
+    --gutter: 1.25rem;
+    /* The header is one bar (Header.jsx). Every offset uses --header-h. */
+    --bar-h: 4rem;
+    --header-h: var(--bar-h);
+    /* Space under a section, and space above the first rule after a band or a cover. */
+    --section-y: clamp(4.5rem, 8vw, 8.5rem);
+    --band-y: clamp(3.5rem, 6vw, 6rem);
+    /* The strokes of the Vira mark stand at 60.5 degrees: 29.5 off the vertical. */
+    --lean: -29.5deg;
+  }
+
+  @media (min-width: 768px) {
+    :root {
+      --bar-h: 4.5rem;
+    }
+  }
+  @media (min-width: 1025px) {
+    :root {
+      --gutter: 2.5rem;
+      --bar-h: 5.25rem;
+    }
+  }
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+    /* So that the body clips what runs out sideways itself. While the root's overflow is visible,
+       the body's passes to the viewport, which only hides the overflow: the page still measured
+       wider than the screen (the amber line of a headline that ends near the edge, 13 px at 768 px).
+       Clip is not a scroll container, so sticky elements still stick. */
+    overflow-x: clip;
+  }
+
+  html body {
+    @apply bg-white font-body text-body text-navy;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 300;
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: #dc922a;
+    color: #0b2842;
+  }
+
+  /* One focus style for everything. Dark sections switch the ring to white. */
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+  [data-header-theme="dark"],
+  [data-header-theme="photo"] {
+    --focus-ring: #ffffff;
+  }
+  [data-header-theme="light"] {
+    --focus-ring: #0b2842;
+  }
 }
 
-html,
-body {
-  margin: 0;
-  background: var(--white);
-  color: var(--charcoal);
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
+@layer components {
+  /* Page frame: 1440 wide, 40px gutters (20px at 1024 and below). */
+  .wrap {
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .grid-12 {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 1.25rem;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* A section starts with its rule. Two white sections in a row share the space
+     between them, so the rule sits exactly one section gap under what came before. */
+  .section {
+    padding-top: var(--band-y);
+    padding-bottom: var(--section-y);
+  }
+  .section[data-tone="paper"] + .section[data-tone="paper"] {
+    padding-top: 0;
+  }
+
+  /* The section bar: a rule across the page frame, the name of the section under it. */
+  .section-bar {
+    --rule: 1;
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-top: 0.875rem;
+  }
+  .section-bar::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 1px;
+    background: currentColor;
+    opacity: var(--rule);
+    transform-origin: 0 50%;
+  }
+  [data-tone="navy"] .section-bar {
+    --rule: 0.55;
+  }
+
+  /* A screenshot shown as large as the window allows (Screenshot.jsx), over the night navy. */
+  .shot-dialog {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-out;
+  }
+  .shot-dialog[open] {
+    display: grid;
+    place-items: center;
+  }
+  .shot-dialog::backdrop {
+    background: rgb(4 20 35 / 0.94);
+  }
+  .shot-dialog img {
+    cursor: default;
+  }
+  html:has(.shot-dialog[open]) {
+    overflow: hidden;
+  }
+
+  /* The one marker of the site: a short stroke leaning like the strokes of the mark. */
+  .stroke-mark {
+    display: inline-block;
+    flex: none;
+    width: 0.3125rem;
+    height: 0.75rem;
+    background: var(--signal);
+    transform: skewX(var(--lean));
+  }
+
+  /*
+   * Open and close mark of a question. Two real bars, one pixel thick and on
+   * whole pixels, never a rotated one or a fraction of a pixel: either lands
+   * between pixels and every row then shows a different weight.
+   */
+  .plus-mark {
+    position: relative;
+    flex: none;
+    width: 15px;
+    height: 15px;
+  }
+  .plus-mark::before,
+  .plus-mark::after {
+    content: "";
+    position: absolute;
+    background: currentColor;
+  }
+  .plus-mark::before {
+    left: 0;
+    top: 7px;
+    width: 15px;
+    height: 1px;
+  }
+  .plus-mark::after {
+    left: 7px;
+    top: 0;
+    width: 1px;
+    height: 15px;
+    transition: transform 250ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  .plus-mark.is-open::after {
+    transform: scaleY(0);
+  }
+
+  /* Text links: a hairline that is always there, and a full line that draws over it on hover. */
+  .link-line {
+    --link-rule: rgb(11 40 66 / 0.28);
+    padding-bottom: 0.1875rem;
+    background-image: linear-gradient(currentColor, currentColor), linear-gradient(var(--link-rule), var(--link-rule));
+    background-repeat: no-repeat;
+    background-position:
+      0 100%,
+      0 100%;
+    background-size:
+      0% 1px,
+      100% 1px;
+    transition: background-size 250ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  .link-line[data-tone="navy"] {
+    --link-rule: rgb(255 255 255 / 0.4);
+  }
+  /* A label that may run onto a second line (TextLink, the key of a drawing) is set inline, so its
+     hairline follows the words line by line. The half-leading added to the padding keeps the hairline
+     where it sits under a one-line label set as a block (1.28em: the type's ascent and descent). */
+  .link-flow {
+    padding-bottom: calc(0.1875rem + (1lh - 1.28em) / 2);
+  }
+  a:hover > .link-line,
+  button:hover > .link-line,
+  a:focus-visible > .link-line,
+  a:hover .link-flow,
+  a:focus-visible .link-flow {
+    background-size:
+      100% 1px,
+      100% 1px;
+  }
+  /* The same line under a navigation item; it stays for the current page. */
+  .nav-line {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    padding-block: 0.375rem;
+    transition: background-size 250ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  a:hover > .nav-line,
+  a[aria-current="page"] > .nav-line,
+  button:hover > .nav-line,
+  button[aria-expanded="true"] > .nav-line,
+  [data-current="true"] > .nav-line {
+    background-size: 100% 1px;
+  }
 }
 
-a {
-  color: var(--navy);
+/* The logo. Official outlines (components/site/logo-paths.js), in its own colours only. */
+.logo .logo-ink {
+  fill: #181818;
+}
+.logo .logo-navy {
+  fill: #0c2c47;
+}
+.logo .logo-amber {
+  fill: #da9b2b;
 }
 
-:focus-visible {
-  outline: 2px solid var(--navy);
-  outline-offset: 3px;
+/* ---------------------------------------------------------------------------
+   Motion.
+   The course line: text is uncovered left to right behind a 2px amber line
+   that leans like the strokes of the mark. Pure CSS, so it also runs before
+   the page hydrates.
+--------------------------------------------------------------------------- */
+.course,
+.course-flow {
+  /* Half of how far the leaning edge travels sideways over one line of text. */
+  --run: 0.4em;
 }
-
-/* ---- Sheet: drawing border with zone references ---- */
-
-.sheet {
+@supports (width: 1lh) {
+  .course,
+  .course-flow {
+    --run: 0.396lh;
+  }
+}
+.course {
   position: relative;
-  min-height: 100svh;
-  padding: var(--margin);
+  display: block;
+  width: fit-content;
+  max-width: 100%;
 }
 
-.frame {
-  position: relative;
-  min-height: calc(100svh - 2 * var(--margin));
-  border: 1.5px solid var(--navy);
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  background-color: var(--white);
-  background-image:
-    linear-gradient(var(--navy-pale) 1px, transparent 1px),
-    linear-gradient(90deg, var(--navy-pale) 1px, transparent 1px);
-  background-size: 32px 32px;
-  background-position: -1px -1px;
+/* The designed lines of a headline, grouped by sentence (see Course in ui.jsx). */
+.course-flow,
+.course-sentence {
+  display: block;
 }
 
-.zones {
+/* Phones: the designed line breaks would leave orphans, so the lines of a sentence flow together. */
+@media (max-width: 639px) {
+  .course-lines .course {
+    display: inline;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .js .course[data-course="wait"] {
+    clip-path: inset(0 100% 0 0);
+  }
+  /* If the page never hydrates, waiting headlines still show up. */
+  .js:not([data-hydrated]) .course[data-course="wait"] {
+    animation: course-failsafe 1ms linear 4s forwards;
+  }
+  .course[data-course="play"] {
+    animation: course-in var(--course-ms, 1100ms) cubic-bezier(0.37, 0, 0.63, 1) var(--course-delay, 0ms) both;
+  }
+  .course[data-course="play"]::after {
+    content: "";
+    position: absolute;
+    top: -20%;
+    left: calc(-0.1em - 2 * var(--run));
+    right: calc(-0.1em - 2 * var(--run));
+    height: 140%;
+    /* The line runs from the bottom left corner of its tile to the top right one: the edge of the wipe.
+       The tile travels across this box, which spans the whole path and never moves itself: moving the
+       box (its left) makes the browser lay the page out again on every frame and counts as layout shift. */
+    background: linear-gradient(to bottom right, transparent calc(50% - 2.7px), var(--signal) calc(50% - 2.2px), var(--signal) calc(50% - 0.5px), transparent 50%) 0 0 / calc(2 * var(--run)) 100% no-repeat;
+    pointer-events: none;
+    animation: course-cursor var(--course-ms, 1100ms) cubic-bezier(0.37, 0, 0.63, 1) var(--course-delay, 0ms) both;
+  }
+
+  /* Blocks rise a little and fade in, once, as one unit. */
+  .js .rise[data-rise="wait"] {
+    opacity: 0;
+    transform: translate3d(0, 0.875rem, 0);
+  }
+  .js:not([data-hydrated]) .rise[data-rise="wait"] {
+    animation: rise-failsafe 1ms linear 4s forwards;
+  }
+  .rise[data-rise="play"] {
+    animation: rise-in 800ms cubic-bezier(0.22, 1, 0.36, 1) var(--rise-delay, 0ms) both;
+  }
+
+  /* The section bar: the rule draws from the left, then its label appears. */
+  .js .section-bar[data-bar="wait"]::before {
+    transform: scaleX(0);
+  }
+  .js .section-bar[data-bar="wait"] > * {
+    opacity: 0;
+  }
+  .js:not([data-hydrated]) .section-bar[data-bar="wait"]::before {
+    animation: bar-failsafe 1ms linear 4s forwards;
+  }
+  .js:not([data-hydrated]) .section-bar[data-bar="wait"] > * {
+    animation: fade-failsafe 1ms linear 4s forwards;
+  }
+  .section-bar[data-bar="play"]::before {
+    animation: bar-draw 1000ms cubic-bezier(0.37, 0, 0.63, 1) var(--bar-delay, 0ms) both;
+  }
+  .section-bar[data-bar="play"] > * {
+    animation: enter-fade 700ms cubic-bezier(0.2, 0, 0, 1) calc(var(--bar-delay, 0ms) + 250ms) both;
+  }
+
+  /* What is on screen when a page opens arrives in order, from the stylesheet alone. */
+  .enter {
+    animation: enter-rise 900ms cubic-bezier(0.22, 1, 0.36, 1) var(--enter-delay, 0ms) both;
+  }
+  .enter-fade {
+    animation: enter-fade 900ms cubic-bezier(0.2, 0, 0, 1) var(--enter-delay, 0ms) both;
+  }
+  /* A cover photograph settles into place while it loads. */
+  .settle {
+    animation: settle 2400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Photographs fade in over their blurred placeholder when they have loaded
+     (the listener that marks them is in the document head, routes/__root.jsx). */
+  .js img[data-fade] {
+    opacity: 0;
+    transition: opacity 700ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  .js img[data-fade][data-loaded] {
+    opacity: 1;
+  }
+  .js:not([data-hydrated]) img[data-fade] {
+    animation: fade-failsafe 1ms linear 6s forwards;
+  }
+}
+
+/* ...and on phones the block is uncovered in one pass, without the cursor. */
+@media (prefers-reduced-motion: no-preference) and (max-width: 639px) {
+  .js .course-lines .course[data-course] {
+    clip-path: none;
+    animation: none;
+  }
+  .course-lines .course[data-course]::after {
+    content: none;
+  }
+  /* The wrapper is clipped, not the heading: a fully clipped heading never reports itself as on screen. */
+  .js .course-lines[data-course="wait"] > .course-flow {
+    clip-path: inset(0 100% 0 0);
+  }
+  .js:not([data-hydrated]) .course-lines[data-course="wait"] > .course-flow {
+    animation: course-failsafe 1ms linear 4s forwards;
+  }
+  .course-lines[data-course="play"] > .course-flow {
+    animation: course-in 1100ms cubic-bezier(0.37, 0, 0.63, 1) var(--course-delay, 0ms) both;
+  }
+}
+
+/* The visible part is everything to the left of a leaning edge that crosses the line. */
+@keyframes course-in {
+  from {
+    clip-path: polygon(-0.1em -20%, -0.1em -20%, calc(-0.1em - 2 * var(--run)) 120%, -0.1em 120%);
+  }
+  to {
+    clip-path: polygon(-0.1em -20%, calc(100% + 0.1em + 2 * var(--run)) -20%, calc(100% + 0.1em) 120%, -0.1em 120%);
+  }
+}
+@keyframes course-cursor {
+  0% {
+    background-position: 0% 0;
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    background-position: 100% 0;
+    opacity: 0;
+  }
+}
+@keyframes course-failsafe {
+  to {
+    clip-path: none;
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.875rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes rise-failsafe {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes bar-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes bar-failsafe {
+  to {
+    transform: none;
+  }
+}
+@keyframes fade-failsafe {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes enter-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.75rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes enter-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.045);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/*
+ * Changing page: the two pages cross-fade and the header stays put. Both fades
+ * share one duration and one curve, so together they always add up to a whole
+ * picture: nothing of the white behind shows through between two dark covers.
+ * The scroll is set at once, never animated (scrollRestorationBehavior in router.jsx).
+ */
+#site-header {
+  view-transition-name: site-header;
+}
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 320ms;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  ::view-transition-group(site-header) {
+    animation-duration: 320ms;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Hero. One pinned photograph; the track is taller so scrolling has room to
+   run the scene. Reduced motion gets a still frame of normal height.
+--------------------------------------------------------------------------- */
+.hero-track {
+  height: 100vh;
+  height: 100svh;
+}
+.hero-stage {
+  height: 100vh;
+  height: 100svh;
+}
+/* The invitation to scroll, and how far the plan has run: only where scrolling runs it. */
+.hero-plan {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+  .hero-plan {
+    display: block;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-track {
+    height: 260vh;
+    height: 260svh;
+  }
+}
+/* The photograph, sized to cover the stage. Overlays inside use its percent coordinates. */
+.hero-scene {
+  --w: max(100cqw, calc(100cqh * 1.76842));
   position: absolute;
-  display: flex;
-  font: 500 11px/1 var(--font-body);
-  color: var(--slate-500);
+  width: var(--w);
+  aspect-ratio: 2688 / 1520;
+  left: calc((100cqw - var(--w)) * 0.89);
+  top: calc((100cqh - var(--w) / 1.76842) * 0.5);
+  will-change: transform;
+}
+/* A phone held upright: the words cover the lower two thirds of the stage, and at most heights
+   the signs that run the plan would sit behind the label or the headline. The photograph is
+   enlarged and set on the bottom edge so that the gantry lands in the clear band between the
+   header and the label, at any height of screen. Measured: the signs stand at 38.15% of the
+   photograph's height and the block of words is about 29.4rem tall from 360 to 430 px, so
+   the photograph is 0.808 of the stage plus 18.3rem tall. Across, the pair of signs is centred. */
+@media (max-width: 767px) and (orientation: portrait) {
+  .hero-scene {
+    --h: calc(100cqh * 0.808 + 18.3rem);
+    --w: calc(var(--h) * 1.76842);
+    left: calc((100cqw - var(--w)) * 0.85);
+    top: calc(100cqh - var(--h));
+  }
+}
+/* How far the response plan has run: a hairline that fills as the page scrolls. */
+.hero-progress {
+  transform-origin: 0 50%;
+}
+
+/* ---------------------------------------------------------------------------
+   Modules: square tiles on the page grid. Squares act on photographs; the
+   course line acts on text; line drawings are plotted.
+--------------------------------------------------------------------------- */
+
+/* A photograph dissolving into the page (components/site/modules.jsx). */
+.rise-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
   pointer-events: none;
 }
-
-.zones span {
-  flex: 1;
-  display: grid;
-  place-items: center;
-}
-
-.zones-x {
-  left: var(--margin);
-  right: var(--margin);
-  height: var(--margin);
-}
-
-.zones-top {
-  top: 0;
-}
-
-.zones-bottom {
-  bottom: 0;
-}
-
-.zones-x span + span {
-  border-left: var(--rule);
-}
-
-.zones-y {
-  flex-direction: column;
-  top: var(--margin);
-  bottom: var(--margin);
-  width: var(--margin);
-}
-
-.zones-left {
-  left: 0;
-}
-
-.zones-right {
-  right: 0;
-}
-
-.zones-y span + span {
-  border-top: var(--rule);
-}
-
-.plotstamp {
+.rise-veil > span {
   position: absolute;
-  left: 6px;
-  top: 150px;
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  display: flex;
-  gap: 32px;
-  font-size: 9px;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: var(--slate-500);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+  background: var(--veil, #ffffff);
+  opacity: 0;
+  transition: opacity 300ms cubic-bezier(0.2, 0, 0, 1);
 }
 
-/* ---- Header ---- */
-
-.top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 24px var(--gutter) 0;
+/* The cover of an interior page (components/site/PageHero.jsx). */
+.page-hero {
+  --cols: 4;
+  min-height: min(100vh, 60rem);
+  min-height: min(100svh, 60rem);
+  container-type: inline-size;
 }
-
-.wordmark {
-  display: block;
-  width: clamp(140px, 13vw, 190px);
-  height: auto;
+@media (min-width: 640px) {
+  .page-hero {
+    --cols: 8;
+  }
 }
-
-.top-contact {
-  font-size: 14px;
-  font-weight: 500;
-  text-decoration: none;
-  border-bottom: 2px solid var(--amber);
-  padding-bottom: 2px;
+@media (min-width: 1024px) {
+  .page-hero {
+    --cols: 12;
+  }
 }
-
-.top-contact:hover {
-  border-bottom-color: var(--navy);
+/* One module: a column of the cover, the side of a tile and of a rising square. */
+.page-hero > * {
+  --tile: calc(100cqw / var(--cols));
 }
-
-/* ---- Hero ---- */
-
-.hero {
+.page-hero-photo {
+  object-position: var(--focus-small, 50% 50%);
+}
+@media (min-width: 768px) {
+  .page-hero-photo {
+    object-position: var(--focus, 50% 50%);
+  }
+}
+.hero-tiles {
+  --span: 1;
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  align-items: center;
-  gap: clamp(24px, 4vw, 64px);
-  padding: clamp(16px, 3vh, 40px) var(--gutter) 64px;
-}
-
-.copy {
-  max-width: 34rem;
-}
-
-h1 {
-  font-family: var(--font-head);
-  font-weight: 600;
-  font-size: clamp(30px, 3.4vw, 50px);
-  line-height: 1.12;
-  letter-spacing: -0.015em;
-  color: var(--navy);
-  margin: 0 0 24px;
-  text-wrap: balance;
-}
-
-.lede {
-  font-size: clamp(16px, 1.2vw, 18px);
-  line-height: 1.6;
-  color: var(--slate-700);
-  margin: 0 0 32px;
-  max-width: 32em;
-}
-
-.cta {
-  display: inline-block;
-  font-family: var(--font-head);
-  font-weight: 600;
-  font-size: 15px;
-  color: var(--white);
-  background: var(--navy);
-  text-decoration: none;
-  padding: 14px 26px;
-  border-left: 6px solid var(--amber);
-  transition: background-color 0.2s ease, padding 0.2s ease;
-}
-
-.cta:hover {
-  background: #123a5e;
-  padding-right: 32px;
-}
-
-.figure {
-  min-width: 0;
-  margin: 0;
-}
-
-.monogram {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: max(260px, calc(100svh - 470px));
-  overflow: visible;
-}
-
-.drawing-title {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding-left: 8%;
-  gap: 2px;
-  margin-top: 8px;
-  text-transform: uppercase;
-  color: var(--charcoal);
-}
-
-.drawing-title span {
-  font-size: 14px;
-  font-weight: 500;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.drawing-title small {
-  font-size: 11px;
-  color: var(--slate-700);
-}
-
-.construction path {
-  fill: none;
-  stroke: var(--slate-300);
-  stroke-width: 1;
-  stroke-dasharray: 10 4 2 4;
-  vector-effect: non-scaling-stroke;
-}
-
-.dims path {
-  fill: none;
-  stroke: var(--slate-700);
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-}
-
-.dims text {
-  font: 500 17px var(--font-body);
-  fill: var(--slate-700);
-  paint-order: stroke;
-  stroke: var(--white);
-  stroke-width: 6px;
-}
-
-/* ---- Title block ---- */
-
-.titleblock {
-  position: relative;
-  font-size: 11px;
-  line-height: 1.3;
-  text-transform: uppercase;
-}
-
-.wip-box {
-  position: absolute;
-  right: 4px;
-  bottom: calc(100% + 4px);
-  width: clamp(260px, 24vw, 340px);
-}
-
-.wip-stamp {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-  text-transform: none;
-}
-
-.wip-rect {
-  fill: var(--white);
-  stroke: var(--navy);
-  stroke-width: 1.5;
-}
-
-.wip-main {
-  font: 600 25px var(--font-head);
-  fill: var(--navy);
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-}
-
-.wip-sub {
-  font: 500 13px var(--font-body);
-  fill: var(--slate-700);
-}
-
-.wip-cloud {
-  fill: none;
-  stroke: var(--amber);
-  stroke-width: 2.4;
-  stroke-linejoin: round;
-}
-
-.wip-delta {
-  fill: var(--white);
-  stroke: var(--amber);
-  stroke-width: 2;
-  stroke-linejoin: round;
-}
-
-.wip-delta-text {
-  font: 600 12px var(--font-head);
-  fill: var(--navy);
-}
-
-.tb-grid {
-  display: grid;
-  grid-template-columns: 2fr 0.9fr 1.1fr 1.5fr 1fr 2.2fr;
-  grid-template-areas: 'rev scale key sign logo title';
-  border-top: var(--line);
-  border-bottom: var(--line);
-  background: var(--white);
-}
-
-.tb-panel {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  border-left: var(--line);
-}
-
-.tb-rev {
-  grid-area: rev;
-  border-left: 0;
-}
-
-.tb-scale {
-  grid-area: scale;
-}
-
-.tb-key {
-  grid-area: key;
-}
-
-.tb-sign {
-  grid-area: sign;
-}
-
-.tb-logo {
-  grid-area: logo;
-}
-
-.tb-title {
-  grid-area: title;
-}
-
-.tb-label {
-  font-size: 10px;
-  color: var(--slate-700);
-}
-
-.tb-scale,
-.tb-key {
-  padding: 5px 6px 0;
-}
-
-.tb-foot {
-  margin: auto -6px 0;
-  padding: 3px 6px;
-  border-top: var(--line);
-  font-size: 10px;
-  white-space: nowrap;
-}
-
-.titleblock table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.titleblock th,
-.titleblock td {
-  padding: 3px 6px;
-  height: 21px;
-  text-align: left;
-  font-weight: 400;
-  white-space: nowrap;
-  border-bottom: var(--rule);
-}
-
-.titleblock td + td,
-.titleblock th + th {
-  border-left: var(--rule);
-}
-
-/* Revision table: empty rows stacked above, headings at the foot */
-.tb-rev table {
-  height: 100%;
-  table-layout: fixed;
-}
-
-.tb-rev .c-rev {
-  width: 44px;
-}
-
-.tb-rev .c-app {
-  width: 44px;
-}
-
-.tb-rev .c-date {
-  width: 80px;
-}
-
-.tb-rev td {
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.tb-rev tfoot th {
-  border-top: var(--line);
-  border-bottom: 0;
-  font-size: 10px;
-}
-
-.tb-sign th {
-  font-size: 10px;
-  color: var(--slate-700);
-}
-
-.tb-sign td:first-child {
-  font-size: 10px;
-}
-
-.tb-classification {
-  margin-top: auto;
-  padding: 3px 6px;
-  border-top: var(--line);
-  display: flex;
-  flex-direction: column;
-}
-
-.tb-classification strong {
-  font-size: 14px;
-  font-weight: 500;
-  text-align: center;
-}
-
-.scale-value {
-  padding-top: 2px;
-}
-
-.scalebar {
-  width: 100%;
-  max-width: 140px;
-  margin-top: 6px;
-}
-
-.scalebar-text {
-  font: 6px var(--font-body);
-  fill: var(--charcoal);
-}
-
-.scalebar-line {
-  fill: none;
-  stroke: var(--charcoal);
-  stroke-width: 0.8;
-}
-
-.scalebar-fill {
-  stroke: var(--charcoal);
-  stroke-width: 3;
-}
-
-.keyplan {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 0;
-  font-size: 9px;
-}
-
-.kp-node {
-  padding: 2px 5px;
-  border: 1px dashed var(--slate-500);
-  color: var(--slate-700);
-  background: var(--white);
-}
-
-.kp-here {
-  border: 1px solid var(--navy);
-  background: var(--amber);
-  color: var(--charcoal);
-  font-weight: 600;
-  position: relative;
-}
-
-.kp-here::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 100%;
-  height: 8px;
-  border-left: 1px solid var(--slate-500);
-}
-
-.kp-children {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4px;
-  text-align: center;
-  padding-top: 6px;
-  border-top: 1px solid var(--slate-500);
-}
-
-.tb-logo {
-  display: grid;
-  place-items: center;
-  padding: 8px 14px;
-}
-
-.tb-logo img {
-  width: 100%;
-  max-width: 160px;
-  height: auto;
-}
-
-.tb-title-head {
-  display: flex;
-  justify-content: space-between;
-  padding: 3px 6px 0;
-}
-
-.tb-title-body {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 4px 8px 8px;
-  text-align: center;
-  font-size: 12px;
-  color: var(--navy);
-}
-
-.tb-project-name {
-  font-family: var(--font-head);
-  font-weight: 600;
-  font-size: clamp(15px, 1.4vw, 21px);
-  line-height: 1.15;
-  margin-bottom: 2px;
-}
-
-.tb-title-meta {
-  display: grid;
-  grid-template-columns: 1.2fr 1.6fr auto auto;
-  margin: 0;
-  border-top: var(--line);
-}
-
-.tb-title-meta > div {
-  padding: 2px 6px 3px;
-}
-
-.tb-title-meta > div + div {
-  border-left: var(--line);
-}
-
-.tb-title-meta dt {
-  font-size: 9px;
-  color: var(--slate-700);
-}
-
-.tb-title-meta dd {
-  margin: 0;
-  font-size: 13px;
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-.tb-notes {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 4px 8px 6px;
-  font-size: 9px;
-  text-transform: none;
-  color: var(--slate-700);
-}
-
-.tb-notes p {
-  margin: 0;
-}
-
-.swatches {
-  display: flex;
-  align-items: center;
-  flex: none;
-}
-
-.swatches span {
-  width: 12px;
-  height: 10px;
-}
-
-.swatches small {
-  margin-left: 6px;
-  font-size: 8px;
-  text-transform: uppercase;
-}
-
-/* ---- Medium screens: title block on two rows ---- */
-
-@media (max-width: 1240px) {
-  .tb-grid {
-    grid-template-columns: 1.4fr 1fr 1.6fr;
-    grid-template-areas:
-      'rev sign title'
-      'scale key logo';
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+}
+/* Tablets: a module is too narrow for a word, so a tile takes two. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .hero-tiles {
+    --span: 2;
   }
-
-  .tb-scale,
-  .tb-key,
-  .tb-logo {
-    border-top: var(--line);
+}
+.hero-tiles > li {
+  grid-column-end: span var(--span);
+  aspect-ratio: var(--span) / 1;
+}
+.hero-tile-label {
+  font-size: clamp(0.75rem, 6.2cqw - 0.5rem, 0.875rem);
+}
+@media (min-width: 640px) {
+  .hero-tile-label {
+    font-size: 0.9375rem;
   }
-
-  .tb-scale {
-    border-left: 0;
-  }
-
-  .plotstamp {
-    display: none;
+}
+@media (min-width: 1024px) {
+  .hero-tile-label {
+    font-size: clamp(0.6875rem, 1.05cqw, 1rem);
   }
 }
 
-/* ---- Small screens ---- */
-
-@media (max-width: 860px) {
-  .sheet {
-    padding: 0;
+/* The stage sequence (components/site/Stages.jsx). */
+.stages-track {
+  margin-top: 2.5rem;
+}
+@media (min-width: 1024px) {
+  .stages-track {
+    margin-top: 3.5rem;
   }
-
-  .zones {
-    display: none;
+}
+.stages-stage {
+  padding-bottom: 0.5rem;
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 560px) {
+  .js .stages-track {
+    /* Pinned, the stage already clears the header: no extra gap above it. */
+    margin-top: 0;
+    height: calc(100vh + var(--stages, 4) * 60vh);
+    height: calc(100svh + var(--stages, 4) * 60svh);
   }
-
-  .frame {
-    min-height: 100svh;
-    border: 0;
-  }
-
-  .hero {
-    grid-template-columns: 1fr;
-    padding-bottom: 72px;
-  }
-
-  .figure {
-    order: -1;
-    max-width: 520px;
-  }
-
-  .drawing-title {
-    align-items: center;
-    padding-left: 0;
-  }
-
-  .tb-grid {
-    grid-template-columns: 1fr 1fr;
-    grid-template-areas:
-      'title title'
-      'sign sign'
-      'rev rev';
-  }
-
-  .tb-sign,
-  .tb-rev {
-    border-left: 0;
-    border-top: var(--line);
-  }
-
-  .tb-scale,
-  .tb-key,
-  .tb-logo {
-    display: none;
-  }
-
-  .tb-rev tbody tr[aria-hidden='true'] {
-    display: none;
-  }
-
-  .tb-title-meta {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .tb-title-meta > div:nth-child(3) {
-    border-left: 0;
-  }
-
-  .tb-title-meta > div:nth-child(n + 3) {
-    border-top: var(--line);
-  }
-
-  .wip-box {
-    position: static;
-    width: min(320px, 100%);
-    margin: 0 auto 16px;
-  }
-
-  .tb-notes {
-    align-items: flex-start;
+  .js .stages-stage {
+    position: sticky;
+    top: 0;
+    display: flex;
+    height: 100vh;
+    height: 100svh;
     flex-direction: column;
-    gap: 6px;
-    padding: 8px 16px 16px;
+    justify-content: center;
+    padding-top: var(--header-h);
+  }
+}
+.stage-box {
+  --box-ratio: 1.25;
+  --box-room: 13.5rem;
+  position: relative;
+  height: clamp(17rem, calc((min(100vw, 90rem) - 2 * var(--gutter)) * var(--box-ratio)), calc(100vh - var(--header-h) - var(--box-room)));
+  height: clamp(17rem, calc((min(100vw, 90rem) - 2 * var(--gutter)) * var(--box-ratio)), calc(100svh - var(--header-h) - var(--box-room)));
+  overflow: hidden;
+  overflow: clip;
+  background: #071c30;
+}
+@media (min-width: 640px) {
+  .stage-box {
+    --box-ratio: 0.62;
+    --box-room: 9rem;
+  }
+}
+@media (min-width: 1024px) {
+  .stage-box {
+    --box-ratio: 0.5;
+  }
+}
+/* Upright tablets: a wide box would float in the middle of a tall screen, so it stands up. */
+@media (min-width: 640px) and (orientation: portrait) {
+  .stage-box {
+    --box-ratio: 1.15;
+  }
+}
+/* The veil over the top of the stage photograph. The two labels stand in its first 3rem, and there it holds at least
+   seven tenths of navy: white text at 80% needs 66% of navy over pure white to reach 4.5:1, so the labels read even
+   with a white light fitting right behind them. Under the labels it clears quickly and leaves the photograph alone. */
+.stage-veil {
+  height: max(22%, 5.5rem);
+  background: linear-gradient(to bottom, rgb(4 20 35 / 0.78) 0, rgb(4 20 35 / 0.7) 3rem, rgb(4 20 35 / 0) 100%);
+}
+.stage-photo {
+  transition: opacity 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* With motion on, the squares do the transition: the photograph underneath switches at once. */
+  .stage-photo {
+    transition: none;
+  }
+}
+.stage-squares {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.stage-squares > span {
+  position: absolute;
+  background-repeat: no-repeat;
+  opacity: 0;
+  animation: square-in 400ms cubic-bezier(0.2, 0, 0, 1) var(--d, 0ms) forwards;
+}
+/* Each square fades in under a soft page-coloured tile that clears. */
+.stage-squares > span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  opacity: 0.5;
+  animation: square-tile 600ms cubic-bezier(0.2, 0, 0, 1) var(--d, 0ms) forwards;
+}
+@keyframes square-in {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes square-tile {
+  to {
+    opacity: 0;
+  }
+}
+/* The frame of the stage photograph. The name set on it and the text beside it are sized and placed from the same figures. */
+.stage-frame {
+  /* How wide the longest stage name runs, in ems (Commission). Stages.jsx measures it again once the type has loaded. */
+  --word: 5.2;
+  /* The room the name has: the box, less the margins and whatever stands beside it. */
+  --room: calc(min(100vw, 90rem) - 2 * var(--gutter) - 2.25rem);
+  /* The name is set as large as that room allows. */
+  --name: min(clamp(3.25rem, 14.5vw, 4.75rem), calc(var(--room) / var(--word)));
+  /* What is left under the lowest descender (the g of Design, the p of Support): it stands clear of the edge, never grazing it. */
+  --clear: 0.875rem;
+}
+@media (min-width: 640px) {
+  .stage-frame {
+    --room: calc(min(100vw, 90rem) - 2 * var(--gutter) - 2.625rem);
+    --name: min(clamp(4.75rem, 11.6vw, 10.5rem), calc(var(--room) / var(--word)));
+  }
+}
+/* From tablets up the text stands on the photograph beside the name (17rem wide, then 20.5rem): the name takes the room that is left, and never runs under it. */
+@media (min-width: 768px) {
+  .stage-frame {
+    --room: calc(min(100vw, 90rem) - 2 * var(--gutter) - 22.25rem);
+  }
+}
+@media (min-width: 1024px) {
+  .stage-frame {
+    --room: calc(min(100vw, 90rem) - 2 * var(--gutter) - 26rem);
+  }
+}
+.stage-words {
+  position: absolute;
+  left: 1.125rem;
+  right: 1.125rem;
+  bottom: var(--clear);
+  height: 1.16em;
+  overflow: hidden;
+  pointer-events: none;
+  font-family: var(--font-display);
+  font-size: var(--name);
+  font-weight: 300;
+  line-height: 1.16;
+  letter-spacing: -0.045em;
+  color: #fff;
+}
+@media (min-width: 640px) {
+  .stage-words {
+    left: 1.5rem;
+  }
+}
+/* On the photograph, the last line of the text stands on the baseline of the name. The two factors are how far a baseline
+   of Host Grotesk stands above the foot of its line: 0.2323em at the line height of the name (1.16), 0.4273em at that of the text (1.55). */
+@media (min-width: 768px) {
+  .stage-note {
+    bottom: calc(var(--clear) + 0.2323 * var(--name) - 0.4273em);
+  }
+}
+.stage-word {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  white-space: nowrap;
+  transition:
+    transform 600ms cubic-bezier(0.37, 0, 0.63, 1),
+    opacity 600ms cubic-bezier(0.37, 0, 0.63, 1);
+}
+.stage-word[data-state="past"] {
+  opacity: 0;
+  transform: translate3d(0, -100%, 0);
+}
+.stage-word[data-state="next"] {
+  opacity: 0;
+  transform: translate3d(0, 100%, 0);
+}
+.stage-text {
+  opacity: 0;
+  transition: opacity 500ms cubic-bezier(0.2, 0, 0, 1);
+}
+.stage-text[data-on="true"] {
+  opacity: 1;
+  transition-delay: 200ms;
+}
+.stages-rail {
+  --t: 0;
+  position: relative;
+  height: 4rem;
+  margin-top: 1.5rem;
+}
+.stages-bar {
+  width: calc((100% - 0.5rem) * var(--t));
+}
+/* The handle is the stroke of the mark, riding the rail. */
+.stages-handle {
+  left: calc((100% - 0.5rem) * var(--t));
+  transform: skewX(var(--lean));
+}
+
+/* ---------------------------------------------------------------------------
+   Line drawings (components/site/Drawing.jsx). Drawn like a sheet: object
+   lines, thin lines, dash-dot centre lines, hatching at the angle of the mark,
+   and one amber element: the device the platform looks after.
+   On a navy band (data-tone="navy") the ink turns white and the white fill navy.
+--------------------------------------------------------------------------- */
+.plot svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: none;
+}
+.plot svg * {
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+.plot .o {
+  stroke: #0b2842;
+  stroke-width: 1.25px;
+}
+.plot .w {
+  fill: #ffffff;
+}
+.plot .t,
+.plot .d {
+  stroke: #0b2842;
+  stroke-width: 1px;
+  stroke-opacity: 0.5;
+}
+.plot .d {
+  stroke-dasharray: 4 3;
+  stroke-linecap: butt;
+}
+.plot .c {
+  stroke: #0b2842;
+  stroke-width: 1px;
+  stroke-opacity: 0.55;
+  stroke-dasharray: 10 3 1.5 3;
+  stroke-linecap: butt;
+}
+.plot .h line {
+  stroke: #0b2842;
+  stroke-width: 1px;
+  stroke-opacity: 0.3;
+  stroke-linecap: butt;
+}
+.plot .b {
+  stroke: #0b2842;
+  stroke-width: 3px;
+  stroke-linecap: butt;
+}
+.plot .a {
+  stroke: var(--signal);
+  stroke-width: 1.75px;
+}
+.plot .af {
+  fill: var(--signal);
+  stroke: none;
+}
+/* Amber dashed: a change proposed, not yet made. */
+.plot .ad {
+  stroke: var(--signal);
+  stroke-width: 1.5px;
+  stroke-dasharray: 3 2.5;
+  stroke-linecap: butt;
+}
+.plot .of {
+  fill: #0b2842;
+  stroke: none;
+}
+/* A balloon (art/kit.js): a circle of 15 units with a tabular digit, a leader and a dot on the part. */
+.plot .k path {
+  stroke: #0b2842;
+  stroke-width: 1px;
+  stroke-opacity: 0.7;
+  stroke-linecap: butt;
+}
+.plot .k circle {
+  stroke: #0b2842;
+  stroke-width: 1px;
+  fill: #ffffff;
+}
+.plot .k .kd {
+  fill: #0b2842;
+  stroke: none;
+}
+.plot .k text {
+  fill: #0b2842;
+  stroke: none;
+  font-size: 9.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-anchor: middle;
+}
+/* The figure of a dimension (the lean on the setting-out of the monogram), set like the digit of a balloon. */
+.plot .n {
+  fill: #0b2842;
+  stroke: none;
+  font-size: 9.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-anchor: middle;
+}
+.plot[data-tone="navy"] .o,
+.plot[data-tone="navy"] .t,
+.plot[data-tone="navy"] .d,
+.plot[data-tone="navy"] .c,
+.plot[data-tone="navy"] .b,
+.plot[data-tone="navy"] .h line,
+.plot[data-tone="navy"] .k path,
+.plot[data-tone="navy"] .k circle {
+  stroke: #ffffff;
+}
+.plot[data-tone="navy"] .w,
+.plot[data-tone="navy"] .k circle {
+  fill: #0b2842;
+}
+.plot[data-tone="navy"] .of,
+.plot[data-tone="navy"] .k .kd,
+.plot[data-tone="navy"] .k text,
+.plot[data-tone="navy"] .n {
+  fill: #ffffff;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .plot[data-plot="wait"] {
+    opacity: 0;
+  }
+  .js:not([data-hydrated]) .plot[data-plot="wait"] {
+    animation: fade-failsafe 1ms linear 4s forwards;
   }
 }
 
-@media (max-width: 520px) {
-  .top-contact {
+/* ---------------------------------------------------------------------------
+   The delivery path (components/site/products.jsx): one line of time with three
+   stations, plotted once when it comes on screen. Across the frame from 1024 px,
+   down the left edge below it. Each station arrives when the line reaches it
+   (`--at`, worked out for the curve of the line), then its words rise.
+--------------------------------------------------------------------------- */
+.path-line {
+  position: absolute;
+  left: calc(0.8125rem - 0.5px);
+  top: 0.8125rem;
+  bottom: 0;
+  width: 1px;
+  background: currentColor;
+  transform-origin: 50% 0;
+}
+.path-balloon {
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: #ffffff;
+}
+@media (min-width: 1024px) {
+  .path-line {
+    left: 0;
+    right: 0;
+    top: calc(0.8125rem - 0.5px);
+    bottom: auto;
+    width: auto;
+    height: 1px;
+    transform-origin: 0 50%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .path[data-path="wait"] .path-line {
+    transform: scaleY(0);
+  }
+  .js .path[data-path="wait"] .path-balloon,
+  .js .path[data-path="wait"] .path-text {
+    opacity: 0;
+  }
+  .js:not([data-hydrated]) .path[data-path="wait"] .path-line {
+    animation: bar-failsafe 1ms linear 4s forwards;
+  }
+  .js:not([data-hydrated]) .path[data-path="wait"] .path-balloon,
+  .js:not([data-hydrated]) .path[data-path="wait"] .path-text {
+    animation: fade-failsafe 1ms linear 4s forwards;
+  }
+  .path[data-path="play"] .path-line {
+    animation: path-down 1100ms cubic-bezier(0.37, 0, 0.63, 1) both;
+  }
+  .path[data-path="play"] .path-balloon {
+    animation: enter-fade 500ms cubic-bezier(0.2, 0, 0, 1) var(--at, 0ms) both;
+  }
+  .path[data-path="play"] .path-text {
+    animation: rise-in 800ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--at, 0ms) + 120ms) both;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+  .js .path[data-path="wait"] .path-line {
+    transform: scaleX(0);
+  }
+  .path[data-path="play"] .path-line {
+    animation-name: bar-draw;
+  }
+}
+@keyframes path-down {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Tunnel demo (components/site/TunnelDemo.jsx).
+--------------------------------------------------------------------------- */
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+@keyframes airflow {
+  to {
+    transform: translateX(12px);
+  }
+}
+.blink {
+  animation: blink 1s steps(2) infinite;
+}
+.demo-led rect {
+  transition: fill 160ms cubic-bezier(0.2, 0, 0, 1);
+}
+.demo-fade {
+  transition: opacity 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+.demo-stroke {
+  transition: stroke 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+.demo-airflow {
+  animation: airflow 600ms linear infinite;
+}
+/* A value that has just changed fades in. */
+.demo-swap {
+  animation: enter-fade 260ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+.demo-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.35) transparent;
+}
+
+/* The camera: a cell of the panel, squarer on a phone and as wide as the
+   picture on a desk. Inside it the stage is always 20 by 9, as the picture is,
+   and covers the cell: what does not fit is cut off at the sides. The picture
+   and the live view over it both fill the stage, so they always agree. */
+.demo-camera {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  container-type: size;
+  background: #041423;
+}
+@media (min-width: 640px) {
+  .demo-camera {
+    aspect-ratio: 16 / 9;
+  }
+}
+@media (min-width: 1024px) {
+  .demo-camera {
+    aspect-ratio: 20 / 9;
+  }
+}
+.demo-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 20 / 9;
+}
+@supports (width: 1cqh) {
+  .demo-stage {
+    width: max(100cqw, 100cqh * 20 / 9);
+    left: calc((100cqw - max(100cqw, 100cqh * 20 / 9)) / 2);
+  }
+}
+/* The live view fades in over the picture once it has drawn. */
+.demo-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 700ms cubic-bezier(0.2, 0, 0, 1);
+}
+.demo-canvas[data-on] {
+  opacity: 1;
+}
+
+/* The plan. Its lettering is set in the units of the drawing, so it is stepped
+   with the width the drawing is given, to stay near 11px on the screen.
+   Narrower than 600px, the drawing keeps that width and is dragged sideways. */
+.demo-plan {
+  container-type: inline-size;
+}
+.demo-plan svg {
+  min-width: 600px;
+  --label: 18px;
+  --sign: 16.5px;
+  --num: 19px;
+}
+@container (min-width: 600px) {
+  .demo-hint {
+    display: none;
+  }
+}
+@container (min-width: 680px) {
+  .demo-plan svg {
+    --label: 16px;
+    --sign: 15px;
+    --num: 18px;
+  }
+}
+@container (min-width: 800px) {
+  .demo-plan svg {
+    --label: 14px;
+    --sign: 13.5px;
+    --num: 17px;
+  }
+}
+@container (min-width: 940px) {
+  .demo-plan svg {
+    --label: 12px;
+    --sign: 12.5px;
+  }
+}
+@container (min-width: 1120px) {
+  .demo-plan svg {
+    --label: 10.5px;
+    --sign: 12px;
+  }
+}
+.demo-label {
+  font-family: var(--font-body);
+  font-size: var(--label, 14px);
+  fill: #9fb0c3;
+}
+.demo-sign {
+  font-family: var(--font-body);
+  font-size: var(--sign, 12.5px);
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  fill: #ffb829;
+}
+.demo-num {
+  font-family: var(--font-body);
+  font-size: var(--num, 17px);
+  font-weight: 600;
+  fill: #ffffff;
+}
+
+/* The event log: how long a device took to answer is shown where there is room for it. */
+.demo-log {
+  container-type: inline-size;
+}
+.demo-ack {
+  display: none;
+}
+@container (min-width: 27rem) {
+  .demo-ack {
+    display: block;
+  }
+}
+/* On a desk the log takes the height the camera and the plan leave it, and its oldest lines fade out at the foot. */
+@media (min-width: 1280px) {
+  .demo-log ul {
+    -webkit-mask-image: linear-gradient(#000 calc(100% - 3rem), transparent);
+    mask-image: linear-gradient(#000 calc(100% - 3rem), transparent);
+  }
+}
+
+/* The menu behind the Menu button: its rows arrive one after another. */
+.menu-row {
+  opacity: 0;
+  transform: translate3d(0, 0.5rem, 0);
+  transition:
+    opacity 200ms cubic-bezier(0.2, 0, 0, 1),
+    transform 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+[data-open="true"] .menu-row {
+  opacity: 1;
+  transform: none;
+  transition-duration: 450ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(60ms + var(--i, 0) * 45ms);
+}
+
+/* Native disclosure (Disclosure in blocks.jsx); its height is animated there. */
+details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blink,
+  .demo-airflow,
+  .demo-swap {
+    animation: none;
+  }
+  .menu-row {
+    opacity: 1;
+    transform: none;
+  }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+/* The enlarged screenshot fades in over 250 ms, for those who have not asked for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .shot-dialog[open],
+  .shot-dialog[open]::backdrop {
+    animation: shot-in 250ms cubic-bezier(0.2, 0, 0, 1);
+  }
+}
+@keyframes shot-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The logo belt (CertifiedLogos): the track holds the set twice and moves by half its width. */
+@keyframes logo-belt {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.logo-track {
+  animation: logo-belt 36s linear infinite;
+}
+.logo-belt:hover .logo-track,
+.logo-belt:focus-within .logo-track,
+[data-paused] .logo-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-track {
+    width: auto;
+    animation: none;
+  }
+  .logo-row {
+    flex-wrap: wrap;
+    row-gap: 1.5rem;
+  }
+  .logo-copy {
     display: none;
   }
 }
