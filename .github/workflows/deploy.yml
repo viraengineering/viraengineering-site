@@ -22,19 +22,39 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - run: npm ci
 
       - run: npm run build
+        env:
+          VITE_PLACEHOLDER_STYLE: clean
+
+      # Optional repository secret: newline-separated terms that must not appear in the
+      # built site. When present, the unit suite refuses to run without them.
+      - name: Load optional term list
+        env:
+          FORBIDDEN_TERMS: ${{ secrets.FORBIDDEN_TERMS }}
+        run: |
+          if [ -n "$(printf '%s' "$FORBIDDEN_TERMS" | tr -d '[:space:]')" ]; then
+            printf '%s\n' "$FORBIDDEN_TERMS" > .forbidden-terms
+            echo "REQUIRE_FORBIDDEN_TERMS=1" >> "$GITHUB_ENV"
+          fi
+
+      - run: npm test
+
+      - run: npx playwright install --with-deps chromium
+
+      - run: npm run test:e2e
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: build/client
 
   deploy:
     needs: build
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
