@@ -29,11 +29,11 @@ export const products = [
     slug: "trackcmdb",
     name: "TrackCMDB",
     to: "/products/trackcmdb",
-    tagline: "Asset configuration and version control for engineering projects.",
-    taglineLines: ["Asset configuration", "and version control", "for engineering projects."],
-    lede: "One controlled register for the assets, devices and configuration a project depends on. Every change is recorded and can be rolled back, and every version can be compared.",
+    tagline: "Configuration and version control for engineering projects.",
+    taglineLines: ["Configuration and", "version control", "for engineering projects."],
+    lede: "TrackCMDB was born from the need to track the assets of a project. It grew into one controlled register for any configuration a project depends on, including the IO list and the cable schedule. Every change is recorded and can be rolled back, and every version can be compared.",
     stage: "Control",
-    line: "TrackCMDB keeps every asset and its configuration under version control.",
+    line: "TrackCMDB keeps a project's configuration under version control, from its assets to its IO list and cable schedule.",
     shot: {
       screen: "TrackCMDB: the asset register",
       image: "trackcmdb-register",
@@ -41,7 +41,7 @@ export const products = [
     },
     closing: "Talk to us about TrackCMDB.",
     description:
-      "TrackCMDB is asset configuration and version control for engineering projects: a controlled register for the assets, devices and configuration a project depends on, with every change recorded and every version kept.",
+      "TrackCMDB is configuration and version control for engineering projects: built to track a project's assets, it now holds any of its configuration, including the IO list and the cable schedule, with every change recorded and every version kept.",
   },
   {
     slug: "aplant",
@@ -68,17 +68,17 @@ export const entries = {
   title: "Deliver, control, operate",
   home: {
     title: ["Our products"],
-    text: "Software you can use on your own project, with or without our engineers. There is one product for each stage: DRECT while the project is delivered, TrackCMDB to keep its assets under control, and Aplant to operate what was built.",
+    text: "Software you can use on your own project, with or without our engineers. There is one product for each stage: DRECT while the project is delivered, TrackCMDB to keep its configuration under control, and Aplant to operate what was built.",
   },
 };
 
 /** The products index (`/products`). */
 export const productsPage = {
   title: "Products",
-  description: "Vira Engineering's products: DRECT to deliver a project, TrackCMDB to control its assets and their versions, and Aplant to operate what was built.",
+  description: "Vira Engineering's products: DRECT to deliver a project, TrackCMDB to control its configuration and every version of it, and Aplant to operate what was built.",
   label: "Products",
   lines: ["Our products"],
-  lede: "DRECT delivers the project, TrackCMDB controls its assets and their versions, and Aplant operates what was built. Each stands on its own.",
+  lede: "DRECT delivers the project, TrackCMDB controls its configuration and every version of it, and Aplant operates what was built. Each stands on its own.",
   closing: "Tell us about your project.",
 };
 
@@ -146,8 +146,8 @@ export const trackcmdb = {
     items: [
       {
         image: "trackcmdb-propose",
-        title: "Add, remove and edit devices",
-        text: "Work in the register as in a spreadsheet. New devices show in green, removed ones in red and changed values in amber, and they go for review together as one edit request.",
+        title: "Add, remove and edit rows",
+        text: "Work in the register as in a spreadsheet. New rows show in green, removed ones in red and changed values in amber, and they go for review together as one edit request.",
         alt: "TrackCMDB's asset register with changes not yet sent: a new camera added, one removed and two edited, listed in a panel beside the register as an edit request ready to submit.",
       },
       {
@@ -159,7 +159,7 @@ export const trackcmdb = {
       {
         image: "trackcmdb-compare",
         title: "Compare every version, track every change",
-        text: "Pick any two versions to see every device added, removed or changed between them, with a full audit on every cell.",
+        text: "Pick any two versions to see every row added, removed or changed between them, with a full audit on every cell.",
         alt: "TrackCMDB comparing versions 02 and 03 of the asset register: a row created, rows updated and a row deleted, each changed cell with its old and new value.",
       },
       {
@@ -173,7 +173,7 @@ export const trackcmdb = {
   capabilities: [
     {
       title: "Fits the project",
-      body: "Each project defines its own tables and fields, and adds more whenever it needs them, with no software change.",
+      body: "Each project defines its own tables and fields: an asset register, an IO list, a cable schedule or anything else it needs to control. It adds more whenever it needs them, with no software change.",
     },
     {
       title: "Works like a spreadsheet",
