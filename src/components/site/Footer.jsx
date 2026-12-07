@@ -111,7 +111,7 @@ export function Footer() {
           <nav aria-label="Footer" className="grid grid-cols-2 md:grid-cols-4 xl:col-span-8">
             {COLUMNS.map((column, i) => (
               <div key={column.title} className={cx("border-t border-navy/12 py-8 lg:py-10 xl:border-t-0 xl:py-14", EDGE[i])}>
-                <h2 className="text-body-s font-medium text-navy/60">{column.title}</h2>
+                <h2 className="text-body-s font-medium text-navy/70">{column.title}</h2>
                 <ul className="mt-5 space-y-2.5">
                   {column.links.map((link) => (
                     <li key={link.label}>
@@ -125,7 +125,7 @@ export function Footer() {
         </div>
 
         {/* The last line: who issued the site, and the way back up. */}
-        <div className="flex items-center justify-between gap-4 border-t border-navy/25 py-5 text-body-s text-navy/60">
+        <div className="flex items-center justify-between gap-4 border-t border-navy/25 py-5 text-body-s text-navy/70">
           <p>
             © {new Date().getFullYear()} {company.name}
           </p>
