@@ -35,7 +35,9 @@ export default defineConfig({
   plugins: [
     // No inspector: a restarted dev server would race the old one for port 9229 and crash.
     cloudflare({ viteEnvironment: { name: "ssr" }, inspectorPort: false }),
-    tanstackStart({ srcDirectory: "src" }),
+    // Every page is written out as a static file at build time, following the links from the home page,
+    // so the site can be served from static hosting.
+    tanstackStart({ srcDirectory: "src", prerender: { enabled: true, crawlLinks: true, failOnError: true } }),
     react(),
   ],
 });
