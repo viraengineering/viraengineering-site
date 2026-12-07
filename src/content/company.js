@@ -28,7 +28,7 @@ export const servicesPage = {
   cover: {
     label: "Services",
     lines: ["Engineering services,", "from concept to completion"],
-    lede: "Our engineers take a control system from the concept of the project to its completion: requirements and their traceability, a full quality system, design, factory and site acceptance testing, and the testing of every device.",
+    lede: "Our engineers take control and monitoring systems for power systems, water facilities, road tunnels and motorways from concept to handover: setting up processes, requirements, design, configuration management, testing and commissioning. We deliver each project through a mix of custom, project-specific code, such as PLC code, and ready-made software configured to the project's needs: the same software tools we offer to deliver a project, control its assets and run it once it is live.",
     // The photograph with a screen on the laptop. The plain one is `field-cabinet`.
     image: "field-cabinet-aplant",
     alt: "Engineer at an open equipment cabinet in a road tunnel, with Aplant's tunnel overview on the laptop",
