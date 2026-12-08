@@ -45,7 +45,7 @@ export const features = [
     slug: "alarms",
     name: "Alarms and notifications",
     phrase: "Know first",
-    lede: "Raise an alarm from a rule on the data and tell the right person.",
+    lede: "Raise an alarm from a rule on the data and tell the right user.",
     rows: [
       { title: "Rules, not code", body: "An alarm is a rule over live values. Its severity is set in configuration." },
       { title: "A clear record", body: "Every alarm is active, acknowledged or cleared, with who and when. Search the history and export it." },
@@ -141,7 +141,7 @@ export const features = [
     slug: "docs",
     name: "Documentation and API",
     phrase: "Connect without a vendor SDK",
-    lede: "A manual for the people who run the plant and an API reference for the people who connect to it.",
+    lede: "A manual for the users who run the plant and an API reference for the integrators who connect to it.",
     rows: [
       { title: "A manual by role", body: "Operators, administrators and trainers each get the chapters for their own work." },
       { title: "The whole API in one place", body: "The API viewer documents every route of the platform." },

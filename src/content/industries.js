@@ -37,7 +37,7 @@ export const sectors = [
     alt: "The circular settling tank of a water treatment plant at dusk, its walkway leading to the drive at the centre, a pump house beyond",
     position: "50% 50%",
     line: "Collects from the PLCs and telemetry you already run, keeps a history and raises alarms from rules on the data.",
-    text: "Pump stations, reservoirs and treatment sites report through a mix of PLCs and telemetry. Aplant collects from what you already run, keeps the history, raises alarms from rules and tells the right people when a site stops reporting.",
+    text: "Pump stations, reservoirs and treatment sites report through a mix of PLCs and telemetry. Aplant collects from what you already run, keeps the history, raises alarms from rules and tells the right users when a site stops reporting.",
     modules: ["schematics", "alarms", "scripting", "gis", "docs"],
   },
   {
