@@ -223,6 +223,93 @@
     overflow: hidden;
   }
 
+  /*
+   * A laptop seen from the front, around a screenshot (Screenshot.jsx, `laptop`). It is the one
+   * object on the site with round corners and shading, because it stands for a real machine. Every
+   * measure is a share of its own width, so it keeps its proportions at any size.
+   */
+  .laptop {
+    container-type: inline-size;
+    position: relative;
+    padding-bottom: 5.5%;
+  }
+  .laptop-lid {
+    width: 84%;
+    margin: 0 auto;
+    padding: 0.28cqw 0.28cqw 0;
+    border-radius: 2.1cqw 2.1cqw 0 0;
+    background: linear-gradient(180deg, #8b8f96 0%, #4a4d53 6%, #2c2e33 100%);
+    box-shadow: 0 1.2cqw 3cqw rgb(0 0 0 / 0.35);
+  }
+  .laptop-glass {
+    position: relative;
+    padding: 1.9cqw 1.5cqw 2.1cqw;
+    border-radius: 1.85cqw 1.85cqw 0 0;
+    background: #050608;
+    box-shadow: inset 0 0 0 0.08cqw rgb(255 255 255 / 0.06);
+  }
+  .laptop-camera {
+    position: absolute;
+    top: 0.68cqw;
+    left: 50%;
+    width: 0.56cqw;
+    height: 0.56cqw;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 34%, #3d4a66 0 18%, #131722 46%, #08090c 72%);
+    box-shadow: 0 0 0 0.1cqw #15171b;
+    transform: translateX(-50%);
+  }
+  .laptop-screen {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.35cqw;
+  }
+  .laptop-screen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(118deg, rgb(255 255 255 / 0.07) 0%, rgb(255 255 255 / 0.02) 30%, rgb(255 255 255 / 0) 30.2%);
+    pointer-events: none;
+  }
+  .laptop-base {
+    position: relative;
+    height: 2.2cqw;
+    border-radius: 0.25cqw 0.25cqw 1.7cqw 1.7cqw / 0.25cqw 0.25cqw 1.9cqw 1.9cqw;
+    background:
+      linear-gradient(90deg, rgb(0 0 0 / 0.32) 0%, rgb(0 0 0 / 0) 3.5%, rgb(0 0 0 / 0) 96.5%, rgb(0 0 0 / 0.32) 100%),
+      linear-gradient(180deg, #f4f5f7 0%, #d3d5d9 14%, #b3b6bb 48%, #8e9197 78%, #6a6d73 100%);
+    box-shadow:
+      inset 0 0.1cqw 0 rgb(255 255 255 / 0.85),
+      inset 0 -0.25cqw 0.35cqw rgb(0 0 0 / 0.3);
+  }
+  .laptop-base::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 15%;
+    height: 0.85cqw;
+    border-radius: 0 0 0.8cqw 0.8cqw;
+    background: linear-gradient(180deg, #7d8086 0%, #a9acb1 60%, #c6c8cc 100%);
+    box-shadow: inset 0 0.18cqw 0.25cqw rgb(0 0 0 / 0.4);
+    transform: translateX(-50%);
+  }
+  .laptop-base::after {
+    content: "";
+    position: absolute;
+    top: 96%;
+    left: 4%;
+    width: 92%;
+    height: 2.6cqw;
+    background: radial-gradient(ellipse at 50% 0%, rgb(0 0 0 / 0.55) 0%, rgb(0 0 0 / 0.22) 38%, rgb(0 0 0 / 0) 70%);
+    pointer-events: none;
+  }
+
+  /* The tablet that stands in front of the laptop (EventsTablet.jsx): its shadow on what is behind it. */
+  .tablet {
+    filter: drop-shadow(0 0.5rem 0.9rem rgb(0 0 0 / 0.5));
+  }
+
   /* The one marker of the site: a short stroke leaning like the strokes of the mark. */
   .stroke-mark {
     display: inline-block;

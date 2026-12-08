@@ -40,13 +40,12 @@ export const servicesPage = {
   // The head of the list.
   what: {
     title: ["Engineering,", "kept simple."],
-    text: "Our products began as tools we needed on our own projects, and we still deliver our projects with them. What we offer you is what we work with every day.",
     link: { to: "/products", label: "See our products" },
   },
   // The band of the home page that leads here.
   band: {
     title: ["Engineers who do", "the work with you"],
-    text: "We take a control and monitoring system from the first concept to handover: we write the requirements, design the system, test it in the factory and on site, train your operators and stay to support it.",
+    text: "We take the control and monitoring system from the first concept to handover: we write the specification, design the system, test it in the factory and on site, train your operators and stay to support it.",
   },
 };
 
@@ -65,7 +64,7 @@ export const services = [
   },
   {
     title: "Software and PLC code",
-    short: "Custom code where it is needed, ready-made software where it fits.",
+    short: "Custom code where it is needed,\nready-made software where it fits.",
     text: "We deliver each project through a mix of custom, project-specific code, such as PLC code, and ready-made software configured to the project's needs.",
   },
   {
@@ -75,12 +74,12 @@ export const services = [
   },
   {
     title: "Testing and commissioning",
-    short: "FAT before it ships, every device proven on site.",
+    short: "FAT before it ships, L4 and SAT proven on site.",
     text: "Factory acceptance tests (FAT) prove the system before it ships. On site we test every device, signal and response plan through site acceptance (SAT), in the tunnel, at the roadside and in the plant room, until the system is proven and handed over.",
   },
   {
-    title: "Training and support",
-    short: "Your operators trained, a named engineer for years.",
+    title: "Training, support & maintenance",
+    short: "Your operators trained, your system supported and kept up to date for years.",
     text: "Your operators get short, practical training built around your own procedures, on the system they will run. After handover, a long-term agreement gives you a named engineer who knows your site, with software updates and security patches.",
   },
 ];
