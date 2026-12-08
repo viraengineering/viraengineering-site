@@ -118,7 +118,7 @@ const steps = {
 
 const TITLES = {
   preview: "An automation shows, dashed beside each of three child records, the change it would make",
-  select: "A person ticks two of the three proposed changes",
+  select: "A user ticks two of the three proposed changes",
   run: "The first chosen record has been written, the second is being written, and the third, not chosen, is left as it was",
   record: "Each record that was written gains an entry in its history",
 };

@@ -51,7 +51,7 @@ export const products = [
     taglineLines: ["The operations platform", "for the infrastructure", "people rely on every day."],
     lede: "Aplant collects, alarms, controls and explains across tunnels, motorways, water and power.",
     stage: "Operate",
-    line: "Runs the plant once it is live, for the people who operate and maintain it.",
+    line: "Runs the plant once it is live, for the users who operate and maintain it.",
     shot: {
       screen: "Aplant: Ops UI",
       image: "aplant-ops",
@@ -184,11 +184,11 @@ export const trackcmdb = {
     },
     {
       title: "Changes that need sign-off",
-      body: "People without edit rights propose a change as one request, applied only once a manager approves it.",
+      body: "Users without edit rights propose a change as one request, applied only once a manager approves it.",
     },
     {
-      title: "The right people, the right rows",
-      body: "Access can be set down to single rows, and people see only the projects they are assigned to.",
+      title: "The right users, the right rows",
+      body: "Access can be set down to single rows, and users see only the projects they are assigned to.",
     },
     {
       title: "Versions you can point to",
