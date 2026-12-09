@@ -110,6 +110,8 @@ module.exports = {
         h3: ["clamp(1.75rem, 2.2vw + 0.6rem, 2.75rem)", { lineHeight: "1.06", letterSpacing: "-0.02em" }],
         h4: ["clamp(1.375rem, 1vw + 0.9rem, 1.75rem)", { lineHeight: "1.12", letterSpacing: "-0.015em" }],
         h5: ["clamp(1.25rem, 0.4vw + 1.05rem, 1.375rem)", { lineHeight: "1.2", letterSpacing: "-0.01em" }],
+        // The lede beside the home headline, as tall as the headline and its actions on wide screens.
+        lede: ["clamp(1.125rem, 0.95vw + 0.6rem, 1.45rem)", { lineHeight: "1.45" }],
         "body-l": ["clamp(1.125rem, 0.4vw + 0.95rem, 1.25rem)", { lineHeight: "1.45" }],
         body: ["clamp(1rem, 0.2vw + 0.95rem, 1.0625rem)", { lineHeight: "1.55" }],
         "body-s": ["0.875rem", { lineHeight: "1.5" }],

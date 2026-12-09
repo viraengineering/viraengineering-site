@@ -14,6 +14,7 @@ import { Arrow, Picture, cx } from "./ui";
  *         `alt` what the screenshot shows, for someone who cannot see it
  *   tone  "paper" or "navy" (a band)
  *   zoom  false where the screenshot sits inside a link (the module tiles): the link wins there
+ *   laptop  the screen stands in a laptop, as a photograph of the product in use would show it
  *   step  where the screenshot is one of several (a project's pictures): { onStep(±1), at: "1 / 2" }.
  *         The enlarged picture then carries the previous and next buttons and the left and right
  *         arrow keys move it too. The owner keeps this component mounted
@@ -23,28 +24,31 @@ import { Arrow, Picture, cx } from "./ui";
  * modal <dialog>, so Escape closes it and focus returns to the button. A click outside the picture
  * closes it too.
  */
-export function Screenshot({ shot, tone = "paper", sizes = "(min-width: 1024px) 40vw, 100vw", zoom = true, step, className = "" }) {
+export function Screenshot({ shot, tone = "paper", sizes = "(min-width: 1024px) 40vw, 100vw", zoom = true, laptop = false, step, className = "" }) {
   const dialog = useRef(null);
   if (!shot) return null;
   const navy = tone === "navy";
   if (shot.image) {
-    const frame = cx("aspect-[16/10] border", navy ? "border-white/20" : "border-navy/15");
+    const frame = cx("aspect-[16/10]", !laptop && "border", navy ? "border-white/20" : "border-navy/15");
     if (!zoom) return <Picture name={shot.image} alt={shot.alt} sizes={sizes} className={cx(frame, className)} />;
     const m = media[shot.image];
     const turn = "fixed top-1/2 grid size-11 -translate-y-1/2 place-items-center bg-navy-night text-white transition-colors duration-normal ease-entrance hover:bg-signal hover:text-navy";
+    const screen = (
+      <button
+        type="button"
+        onClick={() => dialog.current?.showModal()}
+        aria-label={`Enlarge the screenshot: ${shot.screen}`}
+        className={cx("group/shot relative block w-full cursor-zoom-in text-left", className)}
+      >
+        <Picture key={shot.image} name={shot.image} alt={shot.alt} sizes={sizes} className={frame} />
+        <span className="absolute bottom-0 right-0 grid size-10 place-items-center bg-navy-night text-white transition-colors duration-normal ease-entrance [@media(hover:hover)]:group-hover/shot:bg-signal [@media(hover:hover)]:group-hover/shot:text-navy">
+          <Enlarge />
+        </span>
+      </button>
+    );
     return (
       <>
-        <button
-          type="button"
-          onClick={() => dialog.current?.showModal()}
-          aria-label={`Enlarge the screenshot: ${shot.screen}`}
-          className={cx("group/shot relative block w-full cursor-zoom-in text-left", className)}
-        >
-          <Picture key={shot.image} name={shot.image} alt={shot.alt} sizes={sizes} className={frame} />
-          <span className="absolute bottom-0 right-0 grid size-10 place-items-center bg-navy-night text-white transition-colors duration-normal ease-entrance [@media(hover:hover)]:group-hover/shot:bg-signal [@media(hover:hover)]:group-hover/shot:text-navy">
-            <Enlarge />
-          </span>
-        </button>
+        {laptop ? <Laptop>{screen}</Laptop> : screen}
         <dialog
           ref={dialog}
           aria-label={shot.screen}
@@ -111,6 +115,21 @@ export function Screenshot({ shot, tone = "paper", sizes = "(min-width: 1024px) 
         <p className="font-display text-h5 font-normal">{shot.screen}</p>
         {shot.show && <p className={cx("mt-1.5 max-w-[30rem] text-body-s", navy ? "text-white/75" : "text-slate")}>{shot.show}</p>}
       </div>
+    </div>
+  );
+}
+
+/** A laptop seen from the front (.laptop in index.css): the screen in the glass of the lid, the edge of the base under it. */
+function Laptop({ children }) {
+  return (
+    <div className="laptop">
+      <div className="laptop-lid">
+        <div className="laptop-glass">
+          <span className="laptop-camera" />
+          <div className="laptop-screen">{children}</div>
+        </div>
+      </div>
+      <div className="laptop-base" />
     </div>
   );
 }

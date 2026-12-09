@@ -118,7 +118,7 @@ export function CellGrid({ items, columns = 3, tone = "paper", as: Tag = "h3", l
           ) : (
             <>
               <Tag className={cx("font-display", columns === 4 ? "text-h5 font-normal" : "text-h4 font-light")}>{item.title}</Tag>
-              <p className={cx("mt-3 max-w-[30rem] text-body", navy ? "text-white/80" : "text-slate")}>{item.body}</p>
+              <p className={cx("mt-3 max-w-[30rem] whitespace-pre-line text-body", navy ? "text-white/80" : "text-slate")}>{item.body}</p>
             </>
           )}
         </Item>

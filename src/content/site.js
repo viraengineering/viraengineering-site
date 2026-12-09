@@ -44,8 +44,8 @@ export const home = {
     "Vira Engineering designs and delivers control and monitoring systems, and the software that delivers a project, controls its assets and runs it once it is live.",
   closing: "Tell us about your project.",
   cover: {
-    label: "Vira Engineering",
     lines: ["Engineering, delivered", "to completion"],
+    ledeSize: "text-body-l lg:text-lede",
     lede: "Control and monitoring systems for power systems, water facilities, road tunnels and motorways, from concept to handover.\n\nSoftware tools to deliver a project, control its assets and run it once it is live.",
     // The film plays behind the headline; the picture is its first frame, so the film starts from
     // what is already there.

@@ -13,7 +13,7 @@ export const licensingLinked = false;
 /** The pinned tunnel scene (components/site/Hero.jsx). */
 export const hero = {
   label: "Aplant by Vira Engineering",
-  title: ["The operations platform", "for the infrastructure", "people rely on every day."],
+  title: ["The operations platform", "for the infrastructure", "people rely on every day"],
   lede: "Aplant collects, alarms, controls and explains across tunnels, motorways, water and power.",
   secondary: { to: "/products/aplant/platform", label: "See the platform" },
   // Shown while the visitor scrolls through the pinned scene.
@@ -28,23 +28,32 @@ export const hero = {
   description: "Illustration: as the page scrolls, a response plan runs in a road tunnel. The speed signs change from 80 to 40 and lane 2 is closed.",
 };
 
-// The overview: the cover, the films, the modules, the tunnel demo and how it is built.
+// The overview: the films, the modules, the tunnel demo and how it is built. Its cover is the
+// product's own (products.js), as on the pages of DRECT and TrackCMDB.
 
 export const overview = {
   title: "Aplant",
   description: "Aplant is the operations platform for tunnels, motorways, water and power: it collects, alarms, controls and explains.",
   closing: "See Aplant on your plant.",
-  cover: {
-    label: "Aplant by Vira Engineering",
-    lines: ["The operations platform", "for the infrastructure", "people rely on every day."],
-    lede: "Aplant collects, alarms, controls and explains across tunnels, motorways, water and power.",
-    image: "hero-tunnel",
-    alt: "A road tunnel curving away under jet fans and a lattice gantry with a speed sign showing 80 and a green lane arrow over each lane",
-    focus: "72% 40%",
-    focusSmall: "76% 40%",
-    actions: [
-      { to: "/contact", label: "Request a demo" },
-      { to: "/products/aplant", hash: "at-work", label: "See it at work" },
+  label: "Products",
+  // The tablet beside the screenshot of the cover (components/site/EventsTablet.jsx): an illustration
+  // of the events of the Ops UI as a list.
+  tablet: {
+    alt: "Illustration: Aplant's active events as a list on a tablet, each with its severity, its device, its time and whether it has been acknowledged.",
+    title: "Active events",
+    unack: "5 unack",
+    live: "LIVE",
+    clock: "22:21",
+    search: "Search tag, device, name, type, state...",
+    count: "7 events",
+    events: [
+      { name: "Display Time-out Error", device: "L-MWY-0230-S", type: "Alarm", severity: "S3", acked: false, time: "22:21:24" },
+      { name: "Facility Switch Override", device: "T-MWY-0160-S", type: "Alarm", severity: "S4", acked: false, time: "22:19:10" },
+      { name: "Stationary Vehicle", type: "Incident", severity: "S3", acked: true, time: "22:18:17" },
+      { name: "Video Loss", device: "C-MWY-0170-S", type: "Alarm", severity: "S2", acked: false, time: "22:16:15" },
+      { name: "Main Processor Communications", device: "T-MWY-0020-N", type: "Alarm", severity: "S1", acked: false, time: "22:13:46" },
+      { name: "Battery Low", device: "T-MWY-0090-N", type: "Alarm", severity: "S3", acked: false, time: "22:13:42" },
+      { name: "Mimic State Error", device: "E-MWY-130-N", type: "Alarm", severity: "S3", acked: true, time: "22:09:47" },
     ],
   },
   // The animations, in a player with the list beside it (components/site/FilmGallery.jsx).

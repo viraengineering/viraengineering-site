@@ -24,9 +24,7 @@ function ServicesPage() {
       <PageHero {...cover} />
 
       <Section id="what" rule aria-labelledby="what-title">
-        <HeadRow id="what-title" lines={what.title}>
-          {what.text}
-        </HeadRow>
+        <HeadRow id="what-title" lines={what.title} />
         <ol className="mt-12 border-b border-navy/12 lg:mt-16">
           {services.map((service) => (
             <li key={service.title} className="grid-12 gap-y-3 border-t border-navy/12 py-7 lg:py-9">

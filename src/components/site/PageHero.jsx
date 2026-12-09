@@ -39,11 +39,12 @@ export function coverPreload(name) {
  * index: [{ id, label }] sections of the page, shown as tiles. Keep labels to one short word.
  * focus / focusSmall: object-position of the photograph on wide and on narrow screens.
  * dim: darkens a bright photograph a little more, for the text.
+ * ledeSize: classes for the size of the lede, in place of text-body-l.
  * actions: [{ to, hash, label }] under the headline, the first a white button and the second an outline one.
  * film: an animation (content/films.js) played over the picture, which is then its
  *   still (`image` "film-<name>").
  */
-export function PageHero({ label, lines, lede, image, alt = "", focus = "50% 50%", focusSmall, dim = false, index = [], actions = [], veil = "#ffffff", note, film }) {
+export function PageHero({ label, lines, lede, ledeSize = "text-body-l", image, alt = "", focus = "50% 50%", focusSmall, dim = false, index = [], actions = [], veil = "#ffffff", note, film }) {
   const ref = useRef(null);
   const still = useStill();
   const m = media[image];
@@ -120,14 +121,17 @@ export function PageHero({ label, lines, lede, image, alt = "", focus = "50% 50%
             className="pointer-events-none absolute -inset-x-[var(--gutter)] -top-20 bottom-0 -z-10 bg-gradient-to-b from-navy-night/0 via-navy-night/50 via-[5rem] to-navy-night/60 md:hidden"
           />
           <div className="col-span-12 lg:col-span-8 lg:row-start-1">
-            <p className="enter-fade text-body-s font-medium text-white/85" style={{ "--enter-delay": "80ms" }}>
-              {label}
-            </p>
-            <Course as="h1" immediate lines={lines} delay={200} className="mt-5 font-display text-display font-light lg:mt-6" />
+            {label && (
+              <p className="enter-fade text-body-s font-medium text-white/85" style={{ "--enter-delay": "80ms" }}>
+                {label}
+              </p>
+            )}
+            <Course as="h1" immediate lines={lines} delay={200} className={cx("font-display text-display font-light", label && "mt-5 lg:mt-6")} />
           </div>
           <p
             className={cx(
-              "enter col-span-12 max-w-[34rem] whitespace-pre-line text-body-l text-white/85 lg:col-span-4 lg:col-start-9 lg:row-start-1",
+              "enter col-span-12 max-w-[34rem] whitespace-pre-line text-white/85 lg:col-span-4 lg:col-start-9 lg:row-start-1",
+              ledeSize,
               actions.length > 0 && "lg:row-span-2",
               index.length > 0 && "lg:mb-[calc(var(--tile)-1rem)]"
             )}
