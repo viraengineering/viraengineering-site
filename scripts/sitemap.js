@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Writes public/sitemap.xml and public/robots.txt: every page of the site that is linked and may be
 // indexed, at the address of the live site (SITE_URL in src/lib/seo.js), in the order of the site map.
+// Each address ends in a slash, as GitHub Pages serves it (pageUrl in src/lib/seo.js).
 // Run it again when a page is added or removed, or when Licensing is linked
 // (`licensingLinked` in src/content/aplant.js):
 //
@@ -46,7 +47,7 @@ const paths = [
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${paths.map((p) => `  <url><loc>${site}${p}</loc></url>`).join("\n")}
+${paths.map((p) => `  <url><loc>${site}${p === "/" ? p : `${p}/`}</loc></url>`).join("\n")}
 </urlset>
 `;
 const robots = `User-agent: *
