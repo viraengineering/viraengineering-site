@@ -12,6 +12,9 @@ import appCss from "@/index.css?url";
 // Each route sets its own title and description (lib/seo.js); these are what a page without one shows.
 const TITLE = company.name;
 
+// The site token of Cloudflare Web Analytics. It is public: every page sends it with each visit.
+const CF_ANALYTICS_TOKEN = "4db1f12ca96e477aa33fad18b203a109";
+
 // Runs in the head, before anything is painted:
 //  1. marks that scripts run, so what waits for the scroll can start hidden without a flash;
 //  2. marks every photograph when it has loaded (or failed), so it can fade in over its placeholder.
@@ -53,6 +56,10 @@ export const Route = createRootRoute({
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
     ],
     scripts: [
+      // Counts visits without cookies (Privacy, "Cookies and analytics"). Left out of `npm run dev`.
+      ...(import.meta.env.PROD
+        ? [{ src: "https://static.cloudflareinsights.com/beacon.min.js", defer: true, "data-cf-beacon": JSON.stringify({ token: CF_ANALYTICS_TOKEN }) }]
+        : []),
       {
         type: "application/ld+json",
         children: JSON.stringify({
