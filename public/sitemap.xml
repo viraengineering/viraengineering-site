@@ -1,23 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://viraengineering.com.au/</loc></url>
-  <url><loc>https://viraengineering.com.au/products</loc></url>
-  <url><loc>https://viraengineering.com.au/products/aplant</loc></url>
-  <url><loc>https://viraengineering.com.au/products/aplant/platform</loc></url>
-  <url><loc>https://viraengineering.com.au/products/aplant/features/schematics</loc></url>
-  <url><loc>https://viraengineering.com.au/products/aplant/features/gis</loc></url>
-  <url><loc>https://viraengineering.com.au/products/aplant/features/alarms</loc></url>
-  <url><loc>https://viraengineering.com.au/products/aplant/features/incidents</loc></url>
-  <url><loc>https://viraengineering.com.au/products/aplant/features/scripting</loc></url>
-  <url><loc>https://viraengineering.com.au/products/aplant/features/training</loc></url>
-  <url><loc>https://viraengineering.com.au/products/aplant/features/ai</loc></url>
-  <url><loc>https://viraengineering.com.au/products/aplant/features/docs</loc></url>
-  <url><loc>https://viraengineering.com.au/products/aplant/features/video</loc></url>
-  <url><loc>https://viraengineering.com.au/products/drect</loc></url>
-  <url><loc>https://viraengineering.com.au/products/trackcmdb</loc></url>
-  <url><loc>https://viraengineering.com.au/services</loc></url>
-  <url><loc>https://viraengineering.com.au/industries</loc></url>
-  <url><loc>https://viraengineering.com.au/company</loc></url>
-  <url><loc>https://viraengineering.com.au/contact</loc></url>
-  <url><loc>https://viraengineering.com.au/privacy</loc></url>
+  <url><loc>https://viraengineering.com.au/products/</loc></url>
+  <url><loc>https://viraengineering.com.au/products/aplant/</loc></url>
+  <url><loc>https://viraengineering.com.au/products/aplant/platform/</loc></url>
+  <url><loc>https://viraengineering.com.au/products/aplant/features/schematics/</loc></url>
+  <url><loc>https://viraengineering.com.au/products/aplant/features/gis/</loc></url>
+  <url><loc>https://viraengineering.com.au/products/aplant/features/alarms/</loc></url>
+  <url><loc>https://viraengineering.com.au/products/aplant/features/incidents/</loc></url>
+  <url><loc>https://viraengineering.com.au/products/aplant/features/scripting/</loc></url>
+  <url><loc>https://viraengineering.com.au/products/aplant/features/training/</loc></url>
+  <url><loc>https://viraengineering.com.au/products/aplant/features/ai/</loc></url>
+  <url><loc>https://viraengineering.com.au/products/aplant/features/docs/</loc></url>
+  <url><loc>https://viraengineering.com.au/products/aplant/features/video/</loc></url>
+  <url><loc>https://viraengineering.com.au/products/drect/</loc></url>
+  <url><loc>https://viraengineering.com.au/products/trackcmdb/</loc></url>
+  <url><loc>https://viraengineering.com.au/services/</loc></url>
+  <url><loc>https://viraengineering.com.au/projects/</loc></url>
+  <url><loc>https://viraengineering.com.au/industries/</loc></url>
+  <url><loc>https://viraengineering.com.au/company/</loc></url>
+  <url><loc>https://viraengineering.com.au/contact/</loc></url>
+  <url><loc>https://viraengineering.com.au/privacy/</loc></url>
 </urlset>

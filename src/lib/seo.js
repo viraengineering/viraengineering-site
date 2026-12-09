@@ -3,11 +3,17 @@ import { company, draft } from "@/content/site";
 export const SITE_URL = "https://viraengineering.com.au";
 
 /**
+ * The full address of a page, with the trailing slash it is served at: GitHub Pages publishes each page
+ * as a folder and redirects /products to /products/, so a canonical address without it names a redirect.
+ */
+export const pageUrl = (path) => SITE_URL + (path.endsWith("/") ? path : `${path}/`);
+
+/**
  * The head of a page: its title (Title | Vira Engineering, and on the home page just Vira Engineering),
  * its description, its canonical address and, for pages deep in the site, its trail as JSON-LD.
  * Spread the result into a route's head(). The root keeps what every page shares (routes/__root.jsx).
  *
- *   path     the address with no trailing slash, as it is published
+ *   path     the address as the routes name it, with no trailing slash (pageUrl adds it)
  *   noindex  keeps a built page that is not linked yet out of search engines (Licensing). While the
  *            whole site is a draft the root already says so for every page.
  *   crumbs   [{ name, path }] from the home page down to this page
@@ -22,11 +28,11 @@ export function pageHead({ title, description, path, noindex = false, links = []
       { name: "description", content: text },
       { property: "og:title", content: full },
       { property: "og:description", content: text },
-      ...(path ? [{ property: "og:url", content: SITE_URL + path }] : []),
+      ...(path ? [{ property: "og:url", content: pageUrl(path) }] : []),
       ...(noindex && !draft ? [{ name: "robots", content: "noindex, nofollow" }] : []),
       ...(crumbs ? [{ "script:ld+json": trail(crumbs) }] : []),
     ],
-    links: [...(path ? [{ rel: "canonical", href: SITE_URL + path }] : []), ...links],
+    links: [...(path ? [{ rel: "canonical", href: pageUrl(path) }] : []), ...links],
   };
 }
 
@@ -34,7 +40,7 @@ function trail(crumbs) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: crumbs.map((crumb, i) => ({ "@type": "ListItem", position: i + 1, name: crumb.name, item: SITE_URL + crumb.path })),
+    itemListElement: crumbs.map((crumb, i) => ({ "@type": "ListItem", position: i + 1, name: crumb.name, item: pageUrl(crumb.path) })),
   };
 }
 

@@ -214,7 +214,7 @@ export const privacyPage = {
   label: "Legal",
   lines: ["Privacy policy"],
   lede: "How we collect, use and protect personal information, and how to reach us about it.",
-  updated: "Last updated 4 December 2026",
+  updated: "Last updated 9 December 2026",
   sections: [
     {
       title: "Who we are",
@@ -260,7 +260,7 @@ export const privacyPage = {
       id: "cookies",
       title: "Cookies and analytics",
       body: [
-        "This website does not use analytics, advertising or tracking cookies, and does not follow you across other sites. Its fonts, images and animations are served from the site itself, so visiting it does not send your details to anyone else.",
+        "This website counts its visits with Cloudflare Web Analytics: which pages are read, the site or search that led to them, and the country and type of browser. It sets no cookies, does not identify you and does not follow you across other sites. The website uses no advertising or tracking cookies, and its fonts, images and animations are served from the site itself.",
       ],
     },
     {
