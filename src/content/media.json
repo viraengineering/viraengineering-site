@@ -393,44 +393,44 @@
    {
     "w": 1920,
     "src": "/media/film-lane-closure-1920.webp",
-    "bytes": 50736
+    "bytes": 40770
    },
    {
     "w": 1280,
     "src": "/media/film-lane-closure-1280.webp",
-    "bytes": 32640
+    "bytes": 27072
    },
    {
     "w": 800,
     "src": "/media/film-lane-closure-800.webp",
-    "bytes": 19034
+    "bytes": 15192
    },
    {
     "w": 480,
     "src": "/media/film-lane-closure-480.webp",
-    "bytes": 9772
+    "bytes": 8244
    }
   ],
-  "lqip": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAABwAwCdASoYAA4APu1kqU2ppaQiMAgBMB2JZwC2yCHfTEBXPrgA/ulaixWD7DYvXWefB997H3Wne6XIYPiwAzwunXAAAA==",
-  "color": "#3e444b",
+  "lqip": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAACwAwCdASoYAA4APu1iqU2ppaOiMAgBMB2JZwDG9CHfureY1auGgAD+6Vg38ycqI2b+XDZxLaMtBKXmZGseMK8AAAA=",
+  "color": "#3d444a",
   "video": [
    {
     "w": 1280,
     "src": "/films/lane-closure-1280.mp4",
     "type": "video/mp4; codecs=\"avc1.64002A\"",
-    "bytes": 1215034
+    "bytes": 1212707
    },
    {
     "w": 1920,
     "src": "/films/lane-closure-1920.mp4",
     "type": "video/mp4; codecs=\"avc1.64002A\"",
-    "bytes": 1887058
+    "bytes": 1994247
    },
    {
     "w": 1280,
     "src": "/films/lane-closure-1280.webm",
     "type": "video/webm; codecs=\"vp9\"",
-    "bytes": 1423374
+    "bytes": 1489163
    }
   ]
  },
